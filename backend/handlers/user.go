@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/jackc/pgx/v5"
-
 	"backend/models"
+
+	"github.com/jackc/pgx/v5"
 )
 
 func GetUsers(conn *pgx.Conn) http.HandlerFunc {
@@ -15,7 +15,7 @@ func GetUsers(conn *pgx.Conn) http.HandlerFunc {
 
 		rows, err := conn.Query(
 			context.Background(),
-			"SELECT id, name, email, password, created_at FROM users",
+			"SELECT id, name, email, password, role, created_at FROM users",
 		)
 
 		if err != nil {
@@ -25,7 +25,7 @@ func GetUsers(conn *pgx.Conn) http.HandlerFunc {
 
 		defer rows.Close()
 
-		var users []models.User
+		users := make([]models.User, 0)
 
 		for rows.Next() {
 
@@ -36,6 +36,7 @@ func GetUsers(conn *pgx.Conn) http.HandlerFunc {
 				&user.Name,
 				&user.Email,
 				&user.Password,
+				&user.Role,
 				&user.CreatedAt,
 			)
 
@@ -43,6 +44,8 @@ func GetUsers(conn *pgx.Conn) http.HandlerFunc {
 				http.Error(w, "Failed to read user data", http.StatusInternalServerError)
 				return
 			}
+
+			user.Password = ""
 
 			users = append(users, user)
 		}
@@ -52,6 +55,7 @@ func GetUsers(conn *pgx.Conn) http.HandlerFunc {
 		json.NewEncoder(w).Encode(users)
 	}
 }
+
 func CreateUser(conn *pgx.Conn) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
@@ -66,9 +70,9 @@ func CreateUser(conn *pgx.Conn) http.HandlerFunc {
 
 		err = conn.QueryRow(
 			context.Background(),
-			`INSERT INTO users (name, email, password)
-			 VALUES ($1, $2, $3)
-			 RETURNING id, name, email, password, created_at`,
+			`INSERT INTO users (name, email, password, role)
+			 VALUES ($1, $2, $3, 'customer')
+			 RETURNING id, name, email, role, created_at`,
 			user.Name,
 			user.Email,
 			user.Password,
@@ -76,7 +80,7 @@ func CreateUser(conn *pgx.Conn) http.HandlerFunc {
 			&user.ID,
 			&user.Name,
 			&user.Email,
-			&user.Password,
+			&user.Role,
 			&user.CreatedAt,
 		)
 
@@ -84,6 +88,8 @@ func CreateUser(conn *pgx.Conn) http.HandlerFunc {
 			http.Error(w, "Failed to create user", http.StatusInternalServerError)
 			return
 		}
+
+		user.Password = ""
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
