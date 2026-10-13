@@ -1,120 +1,91 @@
-# Internship Learning Repository
+# 🛒 E-Commerce Web Application
 
-## 📌 About
-
-This repository contains my work, learning progress, experiments, and implementations completed during my internship.
-
-The main purpose of this repository is to document my technical learning journey and maintain a record of the concepts, technologies, and practical tasks I work on throughout the internship.
+A full-stack E-Commerce Web Application built using **Go (Golang), React.js, and PostgreSQL**. The application provides a complete foundation for managing users, products, categories, authentication, and product browsing through REST APIs.
 
 ---
 
-## 🎯 Objectives
+## 📌 Project Overview
 
-- Learn and strengthen full-stack development concepts
-- Understand frontend and backend development
-- Work with relational databases
-- Develop and test REST APIs
-- Understand frontend-backend communication
-- Practice real-world project development
-- Document daily internship progress
+This project is a full-stack e-commerce application developed as part of an internship project.
 
----
+The main objective is to understand and implement communication between:
 
-## 🛠️ Technologies & Tools
+**React Frontend → Go REST API → PostgreSQL Database**
 
-### Frontend
-
-- React
-- JavaScript
-- Vite
-- HTML
-- CSS
-
-### Backend
-
-- Go (Golang)
-- REST APIs
-- HTTP
-- JSON
-
-### Database
-
-- PostgreSQL
-- SQL
-- pgAdmin
-
-### API Testing
-
-- Postman
-
-### Development Tools
-
-- Visual Studio Code
-- Git
-- GitHub
-- Git Bash
+The application follows a clean separation between frontend, backend, and database layers.
 
 ---
 
-## 📚 Topics Learned
+## ✨ Features
 
-### React
+### 👤 User Management
+- User registration
+- User login
+- User authentication
+- User profile management
+- Role-based user access
+- Secure password handling
 
-- Components
-- Props
-- State
-- Hooks
-- Forms
-- API integration
-- Routing
-- Basic frontend architecture
+### 🛍️ Product Management
+- View all products
+- View product details
+- Product categories
+- Product search
+- Product information management
+- Product availability
 
-### PostgreSQL
+### 📂 Category Management
+- View product categories
+- Create categories
+- Update categories
+- Delete categories
+- Filter products by category
 
-- Database creation
-- Tables
-- Columns and data types
-- Primary keys
-- Constraints
-- SQL queries
-- Data insertion and retrieval
-- Database management using pgAdmin
+### 🔐 Authentication
+- User registration
+- User login
+- Authentication handling
+- Protected API routes
+- User session management
 
-### Go / Golang
+### 🔎 Product Search
+- Search products by name
+- Search products by category
+- Filter available products
 
-- Go fundamentals
-- Variables and data types
-- Functions
-- Structs
-- Packages
-- Error handling
-- JSON handling
-- HTTP servers
-- REST API development
-- PostgreSQL connectivity
-
-### Backend Development
-
-- API requests and responses
-- GET requests
-- POST requests
-- JSON request bodies
-- Database integration
-- API testing with Postman
+### 🗄️ Database
+- PostgreSQL database
+- Relational database design
+- User and product relationships
+- Category and product relationships
+- Persistent data storage
 
 ---
 
-## 🚀 Practical Work
-
-During the internship, I implemented a basic full-stack development workflow:
+## 🏗️ System Architecture
 
 ```text
-React Frontend
-      ↓
-REST API
-      ↓
-Go Backend
-      ↓
-PostgreSQL
-      ↓
-Database
+                    ┌──────────────────────┐
+                    │      User / Client   │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │   React Frontend     │
+                    │      (UI Layer)      │
+                    └──────────┬───────────┘
+                               │
+                         REST API / HTTP
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │    Go Backend        │
+                    │    REST API          │
+                    └──────────┬───────────┘
+                               │
+                          SQL Queries
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │ PostgreSQL Database  │
+                    └──────────────────────┘

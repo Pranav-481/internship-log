@@ -1,114 +1,70 @@
-# Internship Progress - September 28, 2026
+# Progress — 13 October 2026
 
-## 1. What I Worked On Today
+## What I Worked On Today
 
-Today, I worked on **database storage and started developing the backend using Go (Golang)**.
+- Continued development of the E-Commerce Web Application.
+- Updated the project files based on the latest development work.
+- Updated and organized the `README.md` file with complete project documentation.
+- Reviewed the overall project structure, technology stack, API structure, database design, and setup instructions.
+- Updated the project repository with the latest changes using Git and GitHub.
 
-I focused on understanding how application data can be stored in a PostgreSQL database and how a Go backend can communicate with the database.
+## What I Learned
 
-I also started creating the basic structure of the Go backend and prepared it for implementing API functionality.
+- Learned how to properly update an existing GitHub repository after making new changes.
+- Learned the Git workflow of checking changes, staging files, committing changes, and pushing them to GitHub.
+- Improved my understanding of how to structure a professional `README.md` file.
+- Learned how proper project documentation can explain the architecture, features, API endpoints, database, installation steps, and project status.
+- Improved my understanding of the complete React → Go REST API → PostgreSQL application flow.
 
-## 2. What I Learned
+## What I Implemented
 
-Today I learned:
+- Updated the project documentation.
+- Added a complete project overview and feature description.
+- Added the project architecture and technology stack.
+- Documented the frontend, backend, and database structure.
+- Documented the REST API endpoints.
+- Added database design and relationship information.
+- Added project setup and installation instructions.
+- Updated the GitHub repository with the latest project files.
 
-- How data is stored in PostgreSQL
-- How to create and manage database tables
-- How to insert data into a database
-- How to retrieve stored data
-- Basic PostgreSQL CRUD operations
-- How a Go backend communicates with a database
-- Basic Go backend project structure
-- How database connections work in Go
-- The role of APIs in connecting the frontend, backend, and database
-- How backend applications process requests and store data
+## How I Implemented It
 
-## 3. What I Implemented
-
-I implemented the initial database storage functionality using PostgreSQL.
-
-I also started creating the backend application using Go.
-
-The work included:
-
-- Creating the required database
-- Creating database tables
-- Defining appropriate columns and data types
-- Storing application data in PostgreSQL
-- Testing database operations
-- Setting up the initial Go backend structure
-- Preparing the backend for API development
-- Working on the database connection from the Go backend
-
-## 4. How I Implemented It
-
-First, I created the required PostgreSQL database and tables with appropriate columns and data types.
-
-I then tested storing data in the database using SQL queries and verified that the data was being saved correctly.
-
-After completing the initial database setup, I started creating the Go backend.
-
-The basic architecture I worked on is:
-
-```text
-React Frontend
-      ↓
-Go Backend
-      ↓
-REST API
-      ↓
-PostgreSQL Database
-      ↓
-Stored Data
-```
-
-The Go backend will receive requests from the frontend, process the required operations, communicate with PostgreSQL, and return the appropriate response to the frontend.
-
-## 5. Any Problems or Errors I Faced
-
-- Initially, understanding the connection between the Go backend and PostgreSQL was challenging.
-- I had some difficulty understanding how database connections are handled in Go.
-- Understanding how the backend should communicate with the database required additional practice.
-- I also had to make sure that the database tables and data types were defined correctly.
-- Understanding the overall flow between the frontend, backend, and database was initially confusing.
-
-## 6. How I Solved Them
-
-I solved these problems by working on the database setup step by step and testing the SQL queries individually.
-
-I verified that the database and tables were created correctly before connecting them to the Go backend.
-
-I also studied the basic Go database connection process and organized the backend into separate components so that the database and API logic can be managed properly.
-
-Testing each part individually helped me identify and understand errors before moving to the next step.
-
-## 7. What I Plan to Work On Next
-
-Next, I plan to continue developing the **Go backend** and connect it more completely with PostgreSQL.
-
-I plan to work on:
-
-- Establishing a proper PostgreSQL connection in Go
-- Creating REST API endpoints
-- GET, POST, PUT, and DELETE operations
-- Implementing CRUD functionality
-- Sending and receiving JSON data
-- Connecting the frontend with the Go backend
-- Handling API requests and responses
-- Implementing error handling
-- Organizing the Go backend project structure
-- Testing the APIs with sample data
-
-My goal is to complete the basic flow:
+The project documentation was organized according to the application's architecture:
 
 ```text
 React Frontend
       ↓
 Go REST API
       ↓
-PostgreSQL
-      ↓
-Database Storage
+PostgreSQL Database
 ```
 
-and gradually convert it into a working full-stack application.
+Git was used to update the remote repository:
+
+```bash
+git status
+git add .
+git commit -m "Update project documentation"
+git push
+```
+
+The README was structured into sections such as project overview, features, architecture, technology stack, project structure, database design, REST APIs, setup instructions, development status, and future enhancements.
+
+## Problems / Errors Faced
+
+- Reviewed the existing repository structure to make sure the documentation matched the current project.
+- Ensured that the README described the current technologies and development progress correctly.
+- Checked the Git workflow before pushing the latest changes to GitHub.
+
+## Outcome
+
+Successfully updated the project documentation and pushed the latest changes to the GitHub repository. The project now has a more professional README that clearly explains the E-Commerce application's architecture, technologies, features, APIs, database structure, and setup process.
+
+## Next Steps
+
+- Continue implementing the remaining E-Commerce features.
+- Improve authentication and authorization.
+- Continue frontend and backend integration.
+- Implement additional product and category functionality.
+- Work on cart and order management.
+- Test the complete application end-to-end.
