@@ -4,39 +4,51 @@ import (
 	"net/http"
 
 	"backend/handlers"
+	"backend/middleware"
 
 	"github.com/jackc/pgx/v5"
 )
 
 func SetupRoutes(conn *pgx.Conn) {
-	http.HandleFunc("/api/users", handlers.GetUsers(conn))
-	http.HandleFunc("/api/users/create", handlers.CreateUser(conn))
+	// Admin-only user management
+	http.Handle("/api/users", middleware.AdminMiddleware(handlers.GetUsers(conn)))
+	http.Handle("/api/users/create", middleware.AdminMiddleware(handlers.CreateUser(conn)))
 
+	// Public authentication
 	http.HandleFunc("/api/auth/register", handlers.Register(conn))
 	http.HandleFunc("/api/auth/login", handlers.Login(conn))
-	http.HandleFunc("/api/auth/me", handlers.GetCurrentUser(conn))
 
+	// Authenticated user
+	http.Handle("/api/auth/me", middleware.AuthMiddleware(handlers.GetCurrentUser(conn)))
+
+	// Public category and product listing
 	http.HandleFunc("/api/categories", handlers.GetCategories(conn))
-	http.HandleFunc("/api/categories/create", handlers.CreateCategory(conn))
+	http.Handle("/api/categories/create", middleware.AdminMiddleware(handlers.CreateCategory(conn)))
 
 	http.HandleFunc("/api/products", handlers.GetProducts(conn))
-	http.HandleFunc("/api/products/create", handlers.CreateProduct(conn))
+	http.Handle("/api/products/create", middleware.AdminMiddleware(handlers.CreateProduct(conn)))
 	http.HandleFunc("/api/products/", handlers.ProductByID(conn))
 
-	http.HandleFunc("/api/orders", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodPost {
-			handlers.CreateOrder(conn)(w, r)
-			return
-		}
+	// Admin-only order management
+	http.Handle("/api/admin/orders", middleware.AdminMiddleware(handlers.GetOrders(conn)))
+	http.Handle("/api/admin/orders/", middleware.AdminMiddleware(handlers.UpdateOrderStatus(conn)))
 
-		if r.Method == http.MethodGet {
-			handlers.GetOrders(conn)(w, r)
-			return
-		}
+	// Authenticated customer order routes
+	http.Handle("/api/orders", middleware.AuthMiddleware(
+		http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.Method == http.MethodPost {
+				handlers.CreateOrder(conn)(w, r)
+				return
+			}
 
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-	})
-	http.HandleFunc("/api/orders/", handlers.GetOrderByID(conn))
-	http.HandleFunc("/api/admin/orders", handlers.GetOrders(conn))
-	http.HandleFunc("/api/admin/orders/", handlers.UpdateOrderStatus(conn))
+			if r.Method == http.MethodGet {
+				handlers.GetOrders(conn)(w, r)
+				return
+			}
+
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		}),
+	))
+	// Authenticated individual order details
+	http.Handle("/api/orders/", middleware.AuthMiddleware(handlers.GetOrderByID(conn)))
 }

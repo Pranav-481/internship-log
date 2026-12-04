@@ -1,70 +1,92 @@
-# Progress — 13 October 2026
+# Internship Progress - December 4, 2026
 
 ## What I Worked On Today
 
-- Continued development of the E-Commerce Web Application.
-- Updated the project files based on the latest development work.
-- Updated and organized the `README.md` file with complete project documentation.
-- Reviewed the overall project structure, technology stack, API structure, database design, and setup instructions.
-- Updated the project repository with the latest changes using Git and GitHub.
+Today, I continued developing my **SmartCart E-Commerce Web Application** using React, Go (Golang), and PostgreSQL.
+
+I focused on implementing and testing user authentication, JWT authentication, order management, and product stock management.
+
+I also tested the complete application flow to ensure that the React frontend, Go backend, and PostgreSQL database were communicating correctly.
 
 ## What I Learned
 
-- Learned how to properly update an existing GitHub repository after making new changes.
-- Learned the Git workflow of checking changes, staging files, committing changes, and pushing them to GitHub.
-- Improved my understanding of how to structure a professional `README.md` file.
-- Learned how proper project documentation can explain the architecture, features, API endpoints, database, installation steps, and project status.
-- Improved my understanding of the complete React → Go REST API → PostgreSQL application flow.
+Today I learned:
+
+- How user registration and login work in a full-stack application.
+- JWT-based authentication.
+- How to protect backend API endpoints.
+- How authenticated users can retrieve their orders.
+- How to create and store orders in PostgreSQL.
+- How to retrieve order details using order IDs.
+- How to manage product stock after placing an order.
+- How to verify database updates through API testing.
+- How frontend and backend authentication work together.
+- How to test complete application workflows.
 
 ## What I Implemented
 
-- Updated the project documentation.
-- Added a complete project overview and feature description.
-- Added the project architecture and technology stack.
-- Documented the frontend, backend, and database structure.
-- Documented the REST API endpoints.
-- Added database design and relationship information.
-- Added project setup and installation instructions.
-- Updated the GitHub repository with the latest project files.
+Today, I implemented and tested the following functionalities:
+
+- User registration and login.
+- JWT authentication.
+- Protected customer order retrieval.
+- Order creation and storage in PostgreSQL.
+- Retrieving individual order details using order IDs.
+- Automatic product stock deduction after placing an order.
+- Verified that product stock decreases correctly after a successful order.
+- Successfully ran both the React frontend and Go backend.
+- Verified that the frontend production build completed successfully.
 
 ## How I Implemented It
 
-The project documentation was organized according to the application's architecture:
+I used React for the frontend, Go for backend API development, and PostgreSQL for database storage.
 
-```text
-React Frontend
-      ↓
-Go REST API
-      ↓
-PostgreSQL Database
-```
+I implemented authentication using JWT tokens to verify users and protect API endpoints.
 
-Git was used to update the remote repository:
+I tested the order management functionality by creating an order through the application and checking whether the order information was stored correctly in PostgreSQL.
 
-```bash
-git status
-git add .
-git commit -m "Update project documentation"
-git push
-```
+I also implemented and verified automatic stock deduction when an order was placed.
 
-The README was structured into sections such as project overview, features, architecture, technology stack, project structure, database design, REST APIs, setup instructions, development status, and future enhancements.
+For example:
+- Product ID: 2
+- Initial stock: 25
+- Stock after placing an order: 24
 
-## Problems / Errors Faced
+This confirmed that the stock deduction functionality was working correctly.
 
-- Reviewed the existing repository structure to make sure the documentation matched the current project.
-- Ensured that the README described the current technologies and development progress correctly.
-- Checked the Git workflow before pushing the latest changes to GitHub.
+I also verified that the application could retrieve the created order using its order ID.
 
-## Outcome
+## Any Problems or Errors You Faced
 
-Successfully updated the project documentation and pushed the latest changes to the GitHub repository. The project now has a more professional README that clearly explains the E-Commerce application's architecture, technologies, features, APIs, database structure, and setup process.
+- Tested the authentication and protected API functionality to ensure that unauthorized requests were handled correctly.
+- Verified the communication between the React frontend, Go backend, and PostgreSQL database.
+- Checked whether order creation and product stock updates were reflected correctly in the database.
+- No major blocking errors were reported during today's final verification.
 
-## Next Steps
+## How I Solved Them
 
-- Continue implementing the remaining E-Commerce features.
-- Improve authentication and authorization.
-- Continue frontend and backend integration.
-- Implement additional product and category functionality.
-- Work on cart and order management.
-- Test the complete application end-to-end.
+I verified each functionality individually through API testing and database checks.
+
+I tested user registration and login, checked JWT authentication, and verified access to protected customer order endpoints.
+
+I also checked the PostgreSQL records after creating an order to confirm that the order was stored correctly and that product stock was updated.
+
+Finally, I verified that both frontend and backend were running successfully and that the frontend production build passed.
+
+## What I Plan to Work On Next
+
+Next, I plan to focus on improving application security and testing the remaining order management functionality.
+
+My upcoming tasks include:
+
+- Testing cross-customer order access restrictions.
+- Ensuring users can access only their own orders.
+- Improving authentication and authorization security.
+- Testing protected API endpoints.
+- Verifying order management functionality.
+- Improving backend error handling.
+- Testing different order scenarios.
+- Continuing frontend and backend integration.
+- Improving the overall application functionality.
+
+My goal is to make the SmartCart application more secure, reliable, and fully functional by ensuring that authentication, order management, and database operations work correctly.

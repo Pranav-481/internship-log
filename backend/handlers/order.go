@@ -1,14 +1,14 @@
 package handlers
 
 import (
+	"backend/middleware"
+	"backend/models"
 	"context"
 	"encoding/json"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
-
-	"backend/models"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -43,8 +43,10 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
 			return
 		}
 
-		if request.UserID <= 0 {
-			http.Error(w, "Valid user ID is required", http.StatusBadRequest)
+		userID, ok := r.Context().Value(middleware.UserIDKey).(int64)
+
+		if !ok || userID <= 0 {
+			http.Error(w, "Unauthorized user", http.StatusUnauthorized)
 			return
 		}
 
@@ -68,7 +70,7 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
 			`SELECT name, email
 			 FROM users
 			 WHERE id = $1`,
-			request.UserID,
+			userID,
 		).Scan(&userName, &userEmail)
 
 		if err != nil {
@@ -180,7 +182,7 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
         $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, CURRENT_TIMESTAMP
      )
      RETURNING id, created_at`,
-			request.UserID,
+			userID,
 			totalAmount,
 			"pending",
 			orderNumber,
@@ -251,10 +253,11 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
 			return
 		}
 
+		request.ShippingAddress.UserID = userID
 		order := models.Order{
 			ID:              orderID,
 			OrderNumber:     orderNumber,
-			UserID:          request.UserID,
+			UserID:          userID,
 			UserName:        userName,
 			UserEmail:       userEmail,
 			Items:           orderItems,
@@ -269,7 +272,6 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
 			UpdatedAt:       createdAt,
 			Notes:           request.Notes,
 		}
-
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
 		json.NewEncoder(w).Encode(order)
@@ -283,27 +285,47 @@ func GetOrders(conn *pgx.Conn) http.HandlerFunc {
 			return
 		}
 
-		rows, err := conn.Query(
-			context.Background(),
-			`SELECT
-				id,
-				user_id,
-				total_amount,
-				status,
-				created_at,
-				COALESCE(order_number, 'SC-' || id::text),
-				COALESCE(user_name, ''),
-				COALESCE(user_email, ''),
-				COALESCE(shipping_address, '{}'::jsonb),
-				COALESCE(payment_method, ''),
-				COALESCE(subtotal, 0),
-				COALESCE(shipping_fee, 0),
-				COALESCE(tracking_number, ''),
-				COALESCE(notes, ''),
-				COALESCE(updated_at, created_at)
-			FROM orders
-			ORDER BY id DESC`,
-		)
+		userID, ok := r.Context().Value(middleware.UserIDKey).(int64)
+		role, roleOK := r.Context().Value(middleware.UserRoleKey).(string)
+
+		if !ok || !roleOK {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
+		query := `SELECT
+    id,
+    user_id,
+    total_amount,
+    status,
+    created_at,
+    COALESCE(order_number, 'SC-' || id::text),
+    COALESCE(user_name, ''),
+    COALESCE(user_email, ''),
+    COALESCE(shipping_address, '{}'::jsonb),
+    COALESCE(payment_method, ''),
+    COALESCE(subtotal, 0),
+    COALESCE(shipping_fee, 0),
+    COALESCE(tracking_number, ''),
+    COALESCE(notes, ''),
+    COALESCE(updated_at, created_at)
+FROM orders`
+
+		var rows pgx.Rows
+		var err error
+
+		if role == "admin" {
+			rows, err = conn.Query(
+				context.Background(),
+				query+` ORDER BY id DESC`,
+			)
+		} else {
+			rows, err = conn.Query(
+				context.Background(),
+				query+` WHERE user_id = $1 ORDER BY id DESC`,
+				userID,
+			)
+		}
 
 		if err != nil {
 			http.Error(w, "Failed to fetch orders", http.StatusInternalServerError)

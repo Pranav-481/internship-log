@@ -34,13 +34,7 @@ type AuthResponse struct {
 }
 
 func getJWTSecret() []byte {
-	secret := os.Getenv("JWT_SECRET")
-
-	if secret == "" {
-		secret = "smartcart-development-secret-change-this"
-	}
-
-	return []byte(secret)
+	return []byte(os.Getenv("JWT_SECRET"))
 }
 
 func generateToken(userID int64, email string, role string) (string, error) {
