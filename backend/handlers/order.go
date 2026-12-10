@@ -66,7 +66,7 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
 		var userEmail string
 
 		err = tx.QueryRow(
-			context.Background(),
+			r.Context(),
 			`SELECT name, email
 			 FROM users
 			 WHERE id = $1`,
@@ -448,23 +448,42 @@ func GetOrderByID(conn *pgx.Conn) http.HandlerFunc {
 			return
 		}
 
+		userID, ok := r.Context().Value(middleware.UserIDKey).(int64)
+		role, roleOK := r.Context().Value(middleware.UserRoleKey).(string)
+
+		if !ok || !roleOK {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
 		idString := strings.TrimPrefix(r.URL.Path, "/api/orders/")
 
 		orderID, err := strconv.ParseInt(idString, 10, 64)
-		if err != nil {
+		if err != nil || orderID <= 0 {
 			http.Error(w, "Invalid order ID", http.StatusBadRequest)
 			return
 		}
 
 		var order models.Order
 
-		err = conn.QueryRow(
-			context.Background(),
-			`SELECT id, user_id, total_amount, status, created_at
-			 FROM orders
-			 WHERE id = $1`,
-			orderID,
-		).Scan(
+		query := `SELECT id, user_id, total_amount, status, created_at
+		          FROM orders
+		          WHERE id = $1`
+
+		var row pgx.Row
+
+		if role == "admin" {
+			row = conn.QueryRow(r.Context(), query, orderID)
+		} else {
+			row = conn.QueryRow(
+				r.Context(),
+				query+` AND user_id = $2`,
+				orderID,
+				userID,
+			)
+		}
+
+		err = row.Scan(
 			&order.ID,
 			&order.UserID,
 			&order.TotalAmount,
@@ -481,7 +500,7 @@ func GetOrderByID(conn *pgx.Conn) http.HandlerFunc {
 		order.UpdatedAt = order.CreatedAt
 
 		rows, err := conn.Query(
-			context.Background(),
+			r.Context(),
 			`SELECT oi.id, oi.product_id, p.name, oi.price, oi.quantity
 			 FROM order_items oi
 			 JOIN products p ON p.id = oi.product_id
@@ -516,14 +535,19 @@ func GetOrderByID(conn *pgx.Conn) http.HandlerFunc {
 			}
 
 			item.TotalPrice = item.ProductPrice * float64(item.Quantity)
-
 			order.Items = append(order.Items, item)
+		}
+
+		if err := rows.Err(); err != nil {
+			http.Error(w, "Failed to read order items", http.StatusInternalServerError)
+			return
 		}
 
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(order)
 	}
 }
+
 func UpdateOrderStatus(conn *pgx.Conn) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPatch {

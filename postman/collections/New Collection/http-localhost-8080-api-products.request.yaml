@@ -1,0 +1,57 @@
+$kind: http-request
+name: http://localhost:8080/api/products
+description: ""
+url: http://localhost:8080/api/products
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"items\": [\r
+
+    \        {\r
+
+    \            \"product\": {\r
+
+    \                \"id\": 2\r
+
+    \            },\r
+
+    \            \"quantity\": 1\r
+
+    \        }\r
+
+    \    ],\r
+
+    \    \"shippingAddress\": {\r
+
+    \        \"recipientName\": \"Pranav\",\r
+
+    \        \"phone\": \"9876543210\",\r
+
+    \        \"street\": \"Main Street\",\r
+
+    \        \"apartment\": \"\",\r
+
+    \        \"city\": \"Trichy\",\r
+
+    \        \"state\": \"Tamil Nadu\",\r
+
+    \        \"postalCode\": \"620001\",\r
+
+    \        \"country\": \"India\",\r
+
+    \        \"isDefault\": true\r
+
+    \    },\r
+
+    \    \"paymentMethod\": \"Cash on Delivery\",\r
+
+    \    \"notes\": \"Please deliver carefully\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0h1m}}"
+order: 1000

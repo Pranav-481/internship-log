@@ -1,92 +1,82 @@
-# Internship Progress - December 4, 2026
+# Internship Progress - December 10, 2026
 
 ## What I Worked On Today
 
-Today, I continued developing my **SmartCart E-Commerce Web Application** using React, Go (Golang), and PostgreSQL.
+Today, I continued working on my **SmartCart E-Commerce Web Application** using React.js, Go (Golang), and PostgreSQL.
 
-I focused on implementing and testing user authentication, JWT authentication, order management, and product stock management.
+I focused on improving the existing application functionality, working on frontend and backend integration, and checking the communication between the Go backend and PostgreSQL database.
 
-I also tested the complete application flow to ensure that the React frontend, Go backend, and PostgreSQL database were communicating correctly.
+I also reviewed the existing features and tested their functionality to identify areas that need improvement.
 
 ## What I Learned
 
-Today I learned:
-
-- How user registration and login work in a full-stack application.
-- JWT-based authentication.
-- How to protect backend API endpoints.
-- How authenticated users can retrieve their orders.
-- How to create and store orders in PostgreSQL.
-- How to retrieve order details using order IDs.
-- How to manage product stock after placing an order.
-- How to verify database updates through API testing.
-- How frontend and backend authentication work together.
-- How to test complete application workflows.
+- How React communicates with Go REST APIs.
+- How to handle API requests and responses.
+- How to retrieve and display database data in React.
+- How Go handles backend business logic.
+- How PostgreSQL stores and retrieves application data.
+- How to debug frontend and backend integration issues.
+- Importance of input validation and error handling.
+- How to organize code for better maintainability.
 
 ## What I Implemented
 
-Today, I implemented and tested the following functionalities:
-
-- User registration and login.
-- JWT authentication.
-- Protected customer order retrieval.
-- Order creation and storage in PostgreSQL.
-- Retrieving individual order details using order IDs.
-- Automatic product stock deduction after placing an order.
-- Verified that product stock decreases correctly after a successful order.
-- Successfully ran both the React frontend and Go backend.
-- Verified that the frontend production build completed successfully.
+- Continued development of the SmartCart application.
+- Worked on existing frontend and backend functionality.
+- Reviewed API integration between React and Go.
+- Checked database connectivity with PostgreSQL.
+- Tested existing application features.
+- Worked on improving application reliability and functionality.
 
 ## How I Implemented It
 
-I used React for the frontend, Go for backend API development, and PostgreSQL for database storage.
+I used React.js to develop the frontend components and Go to handle backend operations.
 
-I implemented authentication using JWT tokens to verify users and protect API endpoints.
+I used REST API endpoints to exchange data between the frontend and backend.
 
-I tested the order management functionality by creating an order through the application and checking whether the order information was stored correctly in PostgreSQL.
+PostgreSQL was used to store and retrieve application information.
 
-I also implemented and verified automatic stock deduction when an order was placed.
+I tested the application by running the frontend and backend separately and verifying whether the API requests and database operations were working correctly.
 
-For example:
-- Product ID: 2
-- Initial stock: 25
-- Stock after placing an order: 24
+### Application Architecture
 
-This confirmed that the stock deduction functionality was working correctly.
-
-I also verified that the application could retrieve the created order using its order ID.
+```text
+React Frontend
+      |
+      v
+Go Backend
+      |
+      v
+REST APIs
+      |
+      v
+PostgreSQL Database
+```
 
 ## Any Problems or Errors You Faced
 
-- Tested the authentication and protected API functionality to ensure that unauthorized requests were handled correctly.
-- Verified the communication between the React frontend, Go backend, and PostgreSQL database.
-- Checked whether order creation and product stock updates were reflected correctly in the database.
-- No major blocking errors were reported during today's final verification.
+- Reviewed possible frontend and backend communication issues.
+- Checked API responses and database connectivity.
+- Identified areas where additional validation and error handling may be required.
+- Tested existing functionality to identify potential issues.
 
 ## How I Solved Them
 
-I verified each functionality individually through API testing and database checks.
+I checked the frontend and backend configurations and verified API endpoints.
 
-I tested user registration and login, checked JWT authentication, and verified access to protected customer order endpoints.
+I tested database connectivity and reviewed the backend logic to understand how requests were processed.
 
-I also checked the PostgreSQL records after creating an order to confirm that the order was stored correctly and that product stock was updated.
-
-Finally, I verified that both frontend and backend were running successfully and that the frontend production build passed.
+I also tested individual functionalities to identify potential errors and improve application stability.
 
 ## What I Plan to Work On Next
 
-Next, I plan to focus on improving application security and testing the remaining order management functionality.
+- Continue developing SmartCart features.
+- Improve React frontend components.
+- Enhance Go REST API functionality.
+- Improve PostgreSQL database operations.
+- Strengthen authentication and authorization.
+- Perform complete application testing.
+- Improve error handling and input validation.
+- Verify frontend, backend, and database integration.
 
-My upcoming tasks include:
-
-- Testing cross-customer order access restrictions.
-- Ensuring users can access only their own orders.
-- Improving authentication and authorization security.
-- Testing protected API endpoints.
-- Verifying order management functionality.
-- Improving backend error handling.
-- Testing different order scenarios.
-- Continuing frontend and backend integration.
-- Improving the overall application functionality.
-
-My goal is to make the SmartCart application more secure, reliable, and fully functional by ensuring that authentication, order management, and database operations work correctly.
+My goal is to make the SmartCart E-Commerce Web Application more reliable, secure, and fully functional.
