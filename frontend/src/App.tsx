@@ -17,6 +17,7 @@ import { OrderDetails } from './pages/OrderDetails';
 import { Admin } from './pages/Admin';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
+import { AuthSelection } from './pages/AuthSelection';
 
 export function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -120,18 +121,40 @@ export function App() {
       return <Admin />;
     }
 
-    // 9. Login: /login
+    // Login Selection
     if (currentPath === '/login') {
+      return <AuthSelection type="login" onNavigate={navigate} />;
+    }
+
+    // Register Selection
+    if (currentPath === '/register') {
+      return <AuthSelection type="register" onNavigate={navigate} />;
+    }
+
+    // Customer Login
+    if (currentPath === '/customer-login') {
       return (
         <Login
           onNavigate={navigate}
           onSuccessRedirect="/"
+          loginType="customer"
         />
       );
     }
 
-    // 10. Register: /register
-    if (currentPath === '/register') {
+    // Admin Login
+    if (currentPath === '/admin-login') {
+      return (
+        <Login
+          onNavigate={navigate}
+          onSuccessRedirect="/admin"
+          loginType="admin"
+        />
+      );
+    }
+
+    // Customer Registration
+    if (currentPath === '/customer-register') {
       return (
         <Register
           onNavigate={navigate}

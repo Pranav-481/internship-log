@@ -1,82 +1,110 @@
-# Internship Progress - December 10, 2026
+# Internship Progress - December 11, 2026
 
 ## What I Worked On Today
 
-Today, I continued working on my **SmartCart E-Commerce Web Application** using React.js, Go (Golang), and PostgreSQL.
+Today, I continued developing my **SmartCart E-Commerce Web Application** using React.js, Go (Golang), and PostgreSQL.
 
-I focused on improving the existing application functionality, working on frontend and backend integration, and checking the communication between the Go backend and PostgreSQL database.
+I mainly focused on improving the authentication flow and implementing separate login and registration routes for different user roles.
 
-I also reviewed the existing features and tested their functionality to identify areas that need improvement.
+I created a new React component called `AuthSelection.tsx` and started developing role-based authentication to distinguish between Customer and Admin users.
 
 ## What I Learned
 
-- How React communicates with Go REST APIs.
-- How to handle API requests and responses.
-- How to retrieve and display database data in React.
-- How Go handles backend business logic.
-- How PostgreSQL stores and retrieves application data.
-- How to debug frontend and backend integration issues.
-- Importance of input validation and error handling.
-- How to organize code for better maintainability.
+Today I learned:
+
+- How to organize authentication routes in React.
+- How to create separate login and registration flows.
+- How to implement role-based authentication.
+- Difference between Customer and Admin authentication.
+- How React components manage authentication-related interfaces.
+- How routing helps organize different application pages.
+- How to structure authentication functionality in a full-stack application.
+- Importance of separating user roles and access permissions.
+- How authentication and authorization work together.
 
 ## What I Implemented
 
-- Continued development of the SmartCart application.
-- Worked on existing frontend and backend functionality.
-- Reviewed API integration between React and Go.
-- Checked database connectivity with PostgreSQL.
-- Tested existing application features.
-- Worked on improving application reliability and functionality.
+Today, I implemented the following:
+
+- Created `AuthSelection.tsx`.
+- Added separate login and registration selection routes.
+- Created separate Customer login routes.
+- Created separate Admin login routes.
+- Started implementing role-based authentication.
+- Organized authentication navigation for different user roles.
+- Worked on improving the overall authentication structure of SmartCart.
 
 ## How I Implemented It
 
-I used React.js to develop the frontend components and Go to handle backend operations.
+I used React.js and TypeScript to create the authentication selection component.
 
-I used REST API endpoints to exchange data between the frontend and backend.
+I created `AuthSelection.tsx` to provide separate authentication options for Customers and Admins.
 
-PostgreSQL was used to store and retrieve application information.
+I also configured separate routes for login and registration selection so that users can navigate through the appropriate authentication flow.
 
-I tested the application by running the frontend and backend separately and verifying whether the API requests and database operations were working correctly.
-
-### Application Architecture
+The authentication structure follows this basic flow:
 
 ```text
-React Frontend
-      |
-      v
-Go Backend
-      |
-      v
-REST APIs
-      |
-      v
-PostgreSQL Database
+          SmartCart
+              |
+              v
+       Authentication
+          Selection
+              |
+       +------+------+
+       |             |
+       v             v
+    Customer       Admin
+       |             |
+       v             v
+   Customer        Admin
+     Login          Login
+       |             |
+       v             v
+  Customer       Admin
+  Dashboard      Dashboard
 ```
+
+I started working on role-based authentication to ensure that different users can access the appropriate sections of the application.
 
 ## Any Problems or Errors You Faced
 
-- Reviewed possible frontend and backend communication issues.
-- Checked API responses and database connectivity.
-- Identified areas where additional validation and error handling may be required.
-- Tested existing functionality to identify potential issues.
+- Understanding how to organize separate authentication routes for different user roles.
+- Managing navigation between Customer and Admin authentication pages.
+- Structuring the authentication flow to support future role-based access control.
+- Understanding how to integrate role-based authentication with the existing application.
 
 ## How I Solved Them
 
-I checked the frontend and backend configurations and verified API endpoints.
+I approached the authentication implementation by separating the Customer and Admin authentication flows.
 
-I tested database connectivity and reviewed the backend logic to understand how requests were processed.
+I created a dedicated `AuthSelection.tsx` component to organize the authentication options.
 
-I also tested individual functionalities to identify potential errors and improve application stability.
+I also configured separate routes to make navigation between login and registration pages easier to manage.
+
+I started implementing role-based authentication step by step so that it can be integrated with the backend authentication system.
 
 ## What I Plan to Work On Next
 
-- Continue developing SmartCart features.
-- Improve React frontend components.
-- Enhance Go REST API functionality.
-- Improve PostgreSQL database operations.
-- Strengthen authentication and authorization.
-- Perform complete application testing.
-- Improve error handling and input validation.
-- Verify frontend, backend, and database integration.
+Next, I plan to continue developing the authentication system and complete the role-based authentication functionality.
 
-My goal is to make the SmartCart E-Commerce Web Application more reliable, secure, and fully functional.
+My upcoming tasks include:
+
+- Complete Customer login and registration.
+- Complete Admin login and registration.
+- Integrate authentication with the Go backend.
+- Implement JWT-based authentication.
+- Store and verify user roles.
+- Implement role-based route protection.
+- Restrict Admin pages to authorized Admin users.
+- Restrict Customer pages to authenticated Customers.
+- Integrate authentication with PostgreSQL.
+- Test the complete authentication workflow.
+
+My goal is to develop a secure authentication system for SmartCart that provides separate access and functionality for Customers and Admins.
+
+---
+
+**Project:** SmartCart - E-Commerce Web Application
+
+**Technology Stack:** React.js, TypeScript, Go (Golang), PostgreSQL.

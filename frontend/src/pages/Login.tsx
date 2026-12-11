@@ -8,9 +8,14 @@ import { Mail, Lock, AlertCircle, ArrowRight, ShieldCheck, UserCheck } from 'luc
 interface LoginProps {
   onNavigate: (path: string) => void;
   onSuccessRedirect?: string;
+  loginType?: 'customer' | 'admin';
 }
 
-export const Login: React.FC<LoginProps> = ({ onNavigate, onSuccessRedirect = '/' }) => {
+export const Login: React.FC<LoginProps> = ({
+  onNavigate,
+  onSuccessRedirect = '/',
+  loginType = 'customer',
+}) => {
   const { login } = useAuth();
   const { showToast } = useToast();
   const [email, setEmail] = useState('');
@@ -44,9 +49,20 @@ export const Login: React.FC<LoginProps> = ({ onNavigate, onSuccessRedirect = '/
     setErrors({});
 
     try {
-      await login({ email, password });
+      const loggedInUser = await login({ email, password });
+      if (loggedInUser.role !== loginType) {
+        throw new Error(
+          `This account is not registered as a ${loginType}. Please use the correct login page.`
+        );
+      }
+
       showToast('Successfully signed in');
-      onNavigate(email.toLowerCase().includes('admin') ? '/admin' : onSuccessRedirect);
+
+      if (loggedInUser.role === 'admin') {
+        onNavigate('/admin');
+      } else {
+        onNavigate(onSuccessRedirect);
+      }
     } catch (err: any) {
       setErrors({
         general: err.message || 'Authentication failed. Please verify credentials.',
@@ -60,12 +76,24 @@ export const Login: React.FC<LoginProps> = ({ onNavigate, onSuccessRedirect = '/
     setEmail(demoEmail);
     setPassword(demoPass);
     setIsSubmitting(true);
+
     try {
-      await login({ email: demoEmail, password: demoPass });
-      showToast(`Signed in as ${demoEmail.includes('admin') ? 'Administrator' : 'Customer'}`);
-      onNavigate(demoEmail.includes('admin') ? '/admin' : onSuccessRedirect);
-    } catch {
-      showToast('Demo login error', 'error');
+      const loggedInUser = await login({
+        email: demoEmail,
+        password: demoPass,
+      });
+
+      showToast(
+        `Signed in as ${loggedInUser.role === 'admin' ? 'Administrator' : 'Customer'}`
+      );
+
+      if (loggedInUser.role === 'admin') {
+        onNavigate('/admin');
+      } else {
+        onNavigate(onSuccessRedirect);
+      }
+    } catch (err: any) {
+      showToast(err.message || 'Demo login error', 'error');
     } finally {
       setIsSubmitting(false);
     }
