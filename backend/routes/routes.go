@@ -6,10 +6,10 @@ import (
 	"backend/handlers"
 	"backend/middleware"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func SetupRoutes(conn *pgx.Conn) {
+func SetupRoutes(conn *pgxpool.Pool) {
 	// Admin-only user management
 	http.Handle("/api/users", middleware.AdminMiddleware(handlers.GetUsers(conn)))
 	http.Handle("/api/users/create", middleware.AdminMiddleware(handlers.CreateUser(conn)))

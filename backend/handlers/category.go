@@ -3,9 +3,10 @@ package handlers
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type CategoryRequest struct {
@@ -13,7 +14,7 @@ type CategoryRequest struct {
 	Description string `json:"description"`
 }
 
-func GetCategories(conn *pgx.Conn) http.HandlerFunc {
+func GetCategories(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rows, err := conn.Query(
 			context.Background(),
@@ -21,6 +22,7 @@ func GetCategories(conn *pgx.Conn) http.HandlerFunc {
 		)
 
 		if err != nil {
+			fmt.Println("GET CATEGORIES DATABASE ERROR:", err)
 			http.Error(w, "Failed to fetch categories", http.StatusInternalServerError)
 			return
 		}
@@ -52,7 +54,7 @@ func GetCategories(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func CreateCategory(conn *pgx.Conn) http.HandlerFunc {
+func CreateCategory(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var category CategoryRequest
 

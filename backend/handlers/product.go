@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type ProductRequest struct {
@@ -18,7 +19,7 @@ type ProductRequest struct {
 	CategoryID  int64   `json:"category_id"`
 }
 
-func GetProducts(conn *pgx.Conn) http.HandlerFunc {
+func GetProducts(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		search := strings.TrimSpace(r.URL.Query().Get("search"))
 
@@ -122,7 +123,7 @@ func GetProducts(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func GetProductByID(conn *pgx.Conn) http.HandlerFunc {
+func GetProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		idText := strings.TrimPrefix(r.URL.Path, "/api/products/")
 
@@ -196,7 +197,7 @@ func GetProductByID(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func CreateProduct(conn *pgx.Conn) http.HandlerFunc {
+func CreateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var product ProductRequest
 
@@ -298,7 +299,7 @@ func CreateProduct(conn *pgx.Conn) http.HandlerFunc {
 		json.NewEncoder(w).Encode(response)
 	}
 }
-func UpdateProduct(conn *pgx.Conn) http.HandlerFunc {
+func UpdateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id := r.URL.Path[len("/api/products/"):]
 
@@ -364,7 +365,7 @@ func UpdateProduct(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func DeleteProduct(conn *pgx.Conn) http.HandlerFunc {
+func DeleteProduct(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id := r.URL.Path[len("/api/products/"):]
 
@@ -388,7 +389,7 @@ func DeleteProduct(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func ProductByID(conn *pgx.Conn) http.HandlerFunc {
+func ProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodGet:

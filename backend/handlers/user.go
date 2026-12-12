@@ -7,10 +7,10 @@ import (
 
 	"backend/models"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetUsers(conn *pgx.Conn) http.HandlerFunc {
+func GetUsers(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
 		rows, err := conn.Query(
@@ -56,7 +56,7 @@ func GetUsers(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func CreateUser(conn *pgx.Conn) http.HandlerFunc {
+func CreateUser(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
 		var user models.User

@@ -4,22 +4,31 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func ConnectDatabase() *pgx.Conn {
+func ConnectDatabase() *pgxpool.Pool {
 
-	conn, err := pgx.Connect(
-		context.Background(),
-		"postgres://postgres:Pranav%401125@localhost:5432/smartcart",
-	)
+	databaseURL := os.Getenv("DATABASE_URL")
+
+	if databaseURL == "" {
+		log.Fatal("DATABASE_URL environment variable is not set")
+	}
+
+	pool, err := pgxpool.New(context.Background(), databaseURL)
 
 	if err != nil {
 		log.Fatal("Database connection failed:", err)
 	}
 
-	fmt.Println("Database connected successfully!")
+	if err := pool.Ping(context.Background()); err != nil {
+		pool.Close()
+		log.Fatal("Database ping failed:", err)
+	}
 
-	return conn
+	fmt.Println("Database connection pool established successfully!")
+
+	return pool
 }

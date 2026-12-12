@@ -12,7 +12,7 @@ import (
 	"backend/models"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -51,7 +51,7 @@ func generateToken(userID int64, email string, role string) (string, error) {
 	return token.SignedString(getJWTSecret())
 }
 
-func Register(conn *pgx.Conn) http.HandlerFunc {
+func Register(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
 		if r.Method != http.MethodPost {
@@ -132,6 +132,7 @@ func Register(conn *pgx.Conn) http.HandlerFunc {
 		)
 
 		if err != nil {
+			fmt.Println("REGISTER INSERT ERROR:", err)
 			http.Error(w, "Failed to create account", http.StatusInternalServerError)
 			return
 		}
@@ -156,7 +157,7 @@ func Register(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func Login(conn *pgx.Conn) http.HandlerFunc {
+func Login(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
 		if r.Method != http.MethodPost {
@@ -228,7 +229,7 @@ func Login(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func GetCurrentUser(conn *pgx.Conn) http.HandlerFunc {
+func GetCurrentUser(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 
 		authHeader := r.Header.Get("Authorization")

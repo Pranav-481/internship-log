@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type OrderItemRequest struct {
@@ -28,7 +29,7 @@ type CreateOrderRequest struct {
 	Notes           string                 `json:"notes"`
 }
 
-func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
+func CreateOrder(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -278,7 +279,7 @@ func CreateOrder(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func GetOrders(conn *pgx.Conn) http.HandlerFunc {
+func GetOrders(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -441,7 +442,7 @@ FROM orders`
 	}
 }
 
-func GetOrderByID(conn *pgx.Conn) http.HandlerFunc {
+func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -548,7 +549,7 @@ func GetOrderByID(conn *pgx.Conn) http.HandlerFunc {
 	}
 }
 
-func UpdateOrderStatus(conn *pgx.Conn) http.HandlerFunc {
+func UpdateOrderStatus(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPatch {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)

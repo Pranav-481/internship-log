@@ -126,9 +126,13 @@ export function App() {
       return <AuthSelection type="login" onNavigate={navigate} />;
     }
 
-    // Register Selection
     if (currentPath === '/register') {
-      return <AuthSelection type="register" onNavigate={navigate} />;
+      return (
+        <Register
+          onNavigate={navigate}
+          onSuccessRedirect="/"
+        />
+      );
     }
 
     // Customer Login
