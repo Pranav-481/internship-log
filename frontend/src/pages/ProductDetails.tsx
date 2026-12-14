@@ -30,9 +30,28 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ productId, onBac
   const loadProduct = async () => {
     setIsLoading(true);
     setError(null);
+
     try {
       const data = await api.getProductById(productId);
       setProduct(data);
+
+      const storageKey = 'smartcart_recently_viewed';
+      const savedProducts = JSON.parse(
+        localStorage.getItem(storageKey) || '[]'
+      );
+
+      const updatedProducts = [
+        data.id,
+        ...savedProducts.filter(
+          (id: string | number) => String(id) !== String(data.id)
+        ),
+      ].slice(0, 6);
+
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(updatedProducts)
+      );
+
     } catch (err: any) {
       setError(err.message || 'Unable to retrieve product details.');
     } finally {
@@ -119,11 +138,10 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ productId, onBac
             <button
               type="button"
               onClick={() => toggleWishlist(product)}
-              className={`absolute top-5 right-5 p-3 rounded-full backdrop-blur-md transition-all duration-150 shadow-sm cursor-pointer ${
-                inWishlist
+              className={`absolute top-5 right-5 p-3 rounded-full backdrop-blur-md transition-all duration-150 shadow-sm cursor-pointer ${inWishlist
                   ? 'bg-red-50 text-red-600 border border-red-200'
                   : 'bg-white/90 text-slate-600 hover:text-slate-900 border border-[#E5E7EB]'
-              }`}
+                }`}
               title={inWishlist ? 'In wishlist' : 'Save to wishlist'}
             >
               <Heart className={`w-4 h-4 ${inWishlist ? 'fill-current' : ''}`} />

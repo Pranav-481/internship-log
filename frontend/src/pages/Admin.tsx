@@ -206,6 +206,24 @@ export const Admin: React.FC = () => {
     }
   };
 
+  const handleDeleteCategory = async (id: string | number, name: string) => {
+    if (!confirm(`Are you sure you want to delete the "${name}" category?`)) {
+      return;
+    }
+
+    try {
+      await api.deleteCategory(id);
+      showToast(`Category "${name}" deleted successfully`, 'info');
+      await loadData();
+    } catch (error) {
+      const message = error instanceof Error
+        ? error.message
+        : 'Failed to delete category';
+
+      showToast(message, 'error');
+    }
+  };
+
   const handleUpdateOrderStatus = async (orderId: string, status: OrderStatus) => {
     try {
       await api.updateOrderStatus(orderId, status);
@@ -249,8 +267,8 @@ export const Admin: React.FC = () => {
           <button
             onClick={() => setActiveTab('products')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${activeTab === 'products'
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-slate-900 text-white shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
               }`}
           >
             <Package className="w-3.5 h-3.5" />
@@ -259,8 +277,8 @@ export const Admin: React.FC = () => {
           <button
             onClick={() => setActiveTab('categories')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${activeTab === 'categories'
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-slate-900 text-white shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
               }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -269,8 +287,8 @@ export const Admin: React.FC = () => {
           <button
             onClick={() => setActiveTab('orders')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${activeTab === 'orders'
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-slate-900 text-white shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
               }`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />
@@ -279,8 +297,8 @@ export const Admin: React.FC = () => {
           <button
             onClick={() => setActiveTab('users')}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${activeTab === 'users'
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-slate-900 text-white shadow-xs'
+              : 'text-slate-600 hover:text-slate-900'
               }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -358,10 +376,10 @@ export const Admin: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <span
                             className={`font-semibold tabular-nums px-2 py-0.5 rounded text-[11px] ${prod.stock <= 0
-                                ? 'bg-red-50 text-red-700'
-                                : prod.stock <= 5
-                                  ? 'bg-amber-50 text-amber-700'
-                                  : 'bg-slate-100 text-slate-800'
+                              ? 'bg-red-50 text-red-700'
+                              : prod.stock <= 5
+                                ? 'bg-amber-50 text-amber-700'
+                                : 'bg-slate-100 text-slate-800'
                               }`}
                           >
                             {prod.stock} units
@@ -548,8 +566,8 @@ export const Admin: React.FC = () => {
                       <td className="py-4 px-6 text-[#6B7280]">{u.email}</td>
                       <td className="py-4 px-6">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${u.role === 'admin'
-                            ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                            : 'bg-slate-100 text-slate-700'
+                          ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                          : 'bg-slate-100 text-slate-700'
                           }`}>
                           {u.role || 'customer'}
                         </span>

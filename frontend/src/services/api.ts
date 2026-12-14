@@ -119,217 +119,6 @@ const INITIAL_CATEGORIES: Category[] = [
   { id: 'cat-4', name: 'Daily Goods', slug: 'daily-goods', itemCount: 2, description: 'Full-grain leather sleeves, ceramic drinkware, and precision pens.' },
 ];
 
-const INITIAL_PRODUCTS: Product[] = [
-  {
-    id: 'prod-1',
-    name: 'Kanto Stature Minimalist LED Task Lamp',
-    category: 'Workspaces',
-    price: 185.00,
-    stock: 14,
-    description: 'A precision-machined aluminum task light engineered with 98 CRI circadian spectrum LEDs. Features capacitive touch dimming, balanced counterweight, and glare-free directional illumination.',
-    details: [
-      'Precision anodized aerospace aluminum housing with matte powder coat',
-      'Ultra-high 98 CRI warm-to-cool circadian LED spectrum (2700K – 5000K)',
-      'Balanced counter-weighted base with non-slip organic cork pad',
-      'Braided slate power cable with magnetic cable guide and USB-C PD'
-    ],
-    specs: [
-      { label: 'Dimensions', value: '42cm x 16cm x 14cm' },
-      { label: 'Luminous Flux', value: '650 Lumens' },
-      { label: 'Power Draw', value: '12W USB-C PD' },
-      { label: 'Material', value: '6063 Aluminum & Cork' }
-    ],
-    image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.9,
-    reviewCount: 38,
-    isFeatured: true,
-    sku: 'KNT-LMP-01',
-    createdAt: '2026-01-15T08:00:00Z'
-  },
-  {
-    id: 'prod-2',
-    name: 'Nordic Acoustic Studio Headphone',
-    category: 'Audio & Acoustics',
-    price: 290.00,
-    stock: 9,
-    description: 'Open-back planar magnetic headphones engineered with porous acoustic fabric and CNC-machined titanium yokes. Delivers an expansive, transparent soundstage with sub-bass extension.',
-    details: [
-      '50mm custom planar magnetic ultra-thin diaphragm transducers',
-      'Breathable memory foam ear cushions lined with Belgian wool',
-      'Ultra-low distortion (<0.08% THD at 94dB SPL)',
-      'Detachable balanced 4.4mm oxygen-free copper cable'
-    ],
-    specs: [
-      { label: 'Frequency Response', value: '10Hz – 45,000Hz' },
-      { label: 'Impedance', value: '38 Ohms' },
-      { label: 'Weight', value: '298g' },
-      { label: 'Transducer', value: 'Planar Magnetic 50mm' }
-    ],
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.9,
-    reviewCount: 52,
-    isFeatured: true,
-    sku: 'NRC-AUD-50',
-    createdAt: '2026-01-20T10:30:00Z'
-  },
-  {
-    id: 'prod-3',
-    name: 'Chronos Minimalist Travertine Watch',
-    category: 'Time & Objects',
-    price: 245.00,
-    stock: 6,
-    description: 'A monolithic 38mm dress timepiece with an unadorned matte white porcelain dial, sapphire crystal, and vegetable-tanned French calfskin band.',
-    details: [
-      '316L medical-grade stainless steel case, satin hand-finished',
-      'Anti-reflective dual-curved scratchproof sapphire crystal',
-      'Swiss Ronda quartz movement with silent sweeping second hand',
-      '50-meter water resistance with screw-down caseback'
-    ],
-    specs: [
-      { label: 'Case Diameter', value: '38mm' },
-      { label: 'Case Thickness', value: '7.2mm' },
-      { label: 'Lug Width', value: '20mm' },
-      { label: 'Movement', value: 'Swiss Ronda 715' }
-    ],
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.8,
-    reviewCount: 29,
-    isFeatured: true,
-    sku: 'CHR-WTC-38',
-    createdAt: '2026-02-01T14:15:00Z'
-  },
-  {
-    id: 'prod-4',
-    name: 'Stoneware Pour-Over & Decanter Set',
-    category: 'Daily Goods',
-    price: 74.00,
-    stock: 22,
-    description: 'Hand-thrown matte white stoneware conical dripper paired with an 800ml borosilicate glass decanter. Calibrated flute angles optimize extraction clarity and heat retention.',
-    details: [
-      'High-fired unglazed exterior stoneware for natural tactile grip',
-      'Glazed food-safe interior for neutral thermal insulation',
-      'Heat-resistant laboratory borosilicate glass decanter',
-      'Compatible with standard V60-02 paper and cloth filters'
-    ],
-    specs: [
-      { label: 'Capacity', value: '800ml / 4 Cups' },
-      { label: 'Material', value: 'Ceramic Stoneware & Glass' },
-      { label: 'Care', value: 'Dishwasher safe' },
-      { label: 'Included', value: 'Dripper, Carafe, Cork Coaster' }
-    ],
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.7,
-    reviewCount: 64,
-    isFeatured: true,
-    sku: 'STN-COF-02',
-    createdAt: '2026-02-05T09:00:00Z'
-  },
-  {
-    id: 'prod-5',
-    name: 'Artisan Full-Grain Leather Folio',
-    category: 'Daily Goods',
-    price: 135.00,
-    stock: 11,
-    description: 'Crafted from 2.2mm vegetable-tanned Tuscan leather with hand-burnished edges. Accommodates up to 14-inch laptops, documents, notebooks, and a dedicated pen loop.',
-    details: [
-      'Full-grain vegetable-tanned leather that patinas gracefully with age',
-      'Microfiber suede protective inner lining that protects aluminum laptops',
-      'Seamless envelope closure with solid brass collar stud',
-      'Hand-stitched perimeter with durable waxed linen thread'
-    ],
-    specs: [
-      { label: 'Fits Devices', value: 'Laptops up to 14.2 inches' },
-      { label: 'Dimensions', value: '34cm x 24.5cm x 1.5cm' },
-      { label: 'Leather Type', value: 'Tuscan Vacchetta Leather' },
-      { label: 'Colorway', value: 'Charcoal Slate' }
-    ],
-    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.9,
-    reviewCount: 41,
-    isFeatured: false,
-    sku: 'LTH-FOL-14',
-    createdAt: '2026-02-12T11:20:00Z'
-  },
-  {
-    id: 'prod-6',
-    name: 'Solid Cast Brass Desk Sweep Clock',
-    category: 'Time & Objects',
-    price: 160.00,
-    stock: 8,
-    description: 'Heavyweight single-billet brass cylinder weighing 1.1kg. Features a continuous sweeping silent mechanism with recessed minimalist hour pips.',
-    details: [
-      'CNC milled from a solid billet of lead-free architectural brass',
-      'Uncoated raw brass will develop a unique natural patina over decades',
-      'Japanese precision silent quartz sweep movement (zero audible ticking)',
-      'Recessed debossed dial markers'
-    ],
-    specs: [
-      { label: 'Weight', value: '1.1kg (Solid Billet)' },
-      { label: 'Dimensions', value: '10cm diameter x 4.5cm depth' },
-      { label: 'Battery', value: '1x AA included' },
-      { label: 'Finishing', value: 'Satin brushed' }
-    ],
-    image: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.6,
-    reviewCount: 19,
-    isFeatured: false,
-    sku: 'BRS-CLK-10',
-    createdAt: '2026-02-18T16:45:00Z'
-  },
-  {
-    id: 'prod-7',
-    name: 'Solid Walnut Dual-Shelf Monitor Riser',
-    category: 'Workspaces',
-    price: 210.00,
-    stock: 5,
-    description: 'Sculpted from solid American black walnut with integrated laser-cut aluminum legs and a lower wool-felt tray for keyboards and sketchbooks.',
-    details: [
-      'Sustainably harvested FSC-certified solid American black walnut',
-      'Natural matte hardwax oil protective finish',
-      'Precision laser-cut 4mm anodized aluminum support stanchions',
-      'Clearance underneath accommodates full-sized mechanical keyboards'
-    ],
-    specs: [
-      { label: 'Dimensions', value: '108cm x 23cm x 11cm' },
-      { label: 'Max Load', value: '45kg' },
-      { label: 'Wood Grade', value: 'Premium Grade FAS Walnut' },
-      { label: 'Assembly', value: 'Hardware & hex tool included' }
-    ],
-    image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.9,
-    reviewCount: 33,
-    isFeatured: false,
-    sku: 'WLN-RSR-02',
-    createdAt: '2026-02-22T13:00:00Z'
-  },
-  {
-    id: 'prod-8',
-    name: 'Machined Anodized Mechanical Keypad',
-    category: 'Workspaces',
-    price: 115.00,
-    stock: 18,
-    description: 'A detached 17-key numeric mechanical keypad with hot-swappable tactile switches, programmable rotary encoder, and gasket-mounted acoustic dampening.',
-    details: [
-      'Heavy CNC aluminum chassis with integrated 6-degree ergonomic typing slant',
-      'Pre-lubricated Gateron Oil King linear switches',
-      'Solid brass rotary knob with click-to-mute function',
-      'QMK / VIA firmware compatible for custom macros'
-    ],
-    specs: [
-      { label: 'Connectivity', value: 'USB-C & Bluetooth 5.2' },
-      { label: 'Battery Life', value: 'Up to 200 hours' },
-      { label: 'Keycaps', value: 'Dye-sub PBT Cherry Profile' },
-      { label: 'Weight', value: '420g' }
-    ],
-    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.8,
-    reviewCount: 47,
-    isFeatured: false,
-    sku: 'MCH-KEY-17',
-    createdAt: '2026-03-01T07:30:00Z'
-  }
-];
-
 const INITIAL_ADDRESSES: Address[] = [
   {
     id: 'addr-1',
@@ -444,7 +233,7 @@ function savePersisted<T>(key: string, value: T): void {
   }
 }
 
-let storedProducts: Product[] = loadPersisted(PRODUCTS_KEY, INITIAL_PRODUCTS);
+let storedProducts: Product[] = [];
 let storedCategories: Category[] = loadPersisted(CATEGORIES_KEY, INITIAL_CATEGORIES);
 let storedAddresses: Address[] = loadPersisted(ADDRESSES_KEY, INITIAL_ADDRESSES);
 let storedOrders: Order[] = loadPersisted(ORDERS_KEY, INITIAL_ORDERS);
@@ -463,106 +252,85 @@ export const api = {
   // -------------------------------------------------------------
   async getProducts(params: ProductQueryParams = {}): Promise<{ products: Product[]; total: number; page: number }> {
     const query = new URLSearchParams();
-    if (params.category && params.category !== 'all') query.append('category', params.category);
+
+    if (params.category && params.category !== 'all') {
+      query.append('category', params.category);
+    }
+
     if (params.search) query.append('search', params.search);
     if (params.sort) query.append('sort', params.sort);
+    if (params.page) query.append('page', String(params.page));
+    if (params.limit) query.append('limit', String(params.limit));
 
-    try {
-      const response = await fetch(`${API_ENDPOINTS.products}?${query.toString()}`, {
-        method: 'GET',
-        headers: getHeaders(),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        const rawList: any[] = Array.isArray(data) ? data : (data.products || []);
-        const total = typeof data.total === 'number' ? data.total : rawList.length;
-        const normalized: Product[] = rawList.map((p: any) => ({
-          ...p,
-          id: p.id,
-          name: p.name || 'Product',
-          category: p.category || 'General',
-          price: typeof p.price === 'string' ? parseFloat(p.price) : (p.price ?? 0),
-          stock: typeof p.stock === 'string' ? parseInt(p.stock, 10) : (p.stock ?? 0),
-          description: p.description || '',
-          details: p.details || (p.description ? [p.description] : []),
-          specs: p.specs || [],
-          image: p.image || getProductPlaceholderSvg(p.name || 'Product', p.category || 'Goods'),
-          rating: p.rating ?? 4.8,
-          reviewCount: p.reviewCount ?? 12,
-          isFeatured: Boolean(p.isFeatured),
-          sku: p.sku || `SKU-${p.id}`,
-          createdAt: p.createdAt || p.created_at || new Date().toISOString(),
-        }));
-        return { products: normalized, total, page: params.page || 1 };
-      }
-    } catch {
-      // Offline fallback
+    const response = await fetch(`${API_ENDPOINTS.products}?${query.toString()}`, {
+      method: 'GET',
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      throw new Error(await getErrorMessage(response, 'Failed to load products'));
     }
 
-    let list = [...storedProducts];
+    const data = await response.json();
+    const rawList: any[] = Array.isArray(data) ? data : (data.products || []);
 
-    if (params.category && params.category.toLowerCase() !== 'all') {
-      list = list.filter(p => p.category.toLowerCase() === params.category!.toLowerCase());
-    }
+    const normalized: Product[] = rawList.map((p: any) => ({
+      ...p,
+      id: p.id,
+      name: p.name || 'Product',
+      category: p.category || 'General',
+      price: Number(p.price ?? 0),
+      stock: Number(p.stock ?? 0),
+      description: p.description || '',
+      details: p.details || (p.description ? [p.description] : []),
+      specs: p.specs || [],
+      image: p.image || getProductPlaceholderSvg(p.name || 'Product', p.category || 'Goods'),
+      rating: p.rating ?? 0,
+      reviewCount: p.reviewCount ?? 0,
+      isFeatured: Boolean(p.isFeatured),
+      sku: p.sku || `SKU-${p.id}`,
+      createdAt: p.createdAt || p.created_at || new Date().toISOString(),
+    }));
 
-    if (params.search && params.search.trim()) {
-      const term = params.search.toLowerCase().trim();
-      list = list.filter(
-        p => p.name.toLowerCase().includes(term) ||
-          p.description.toLowerCase().includes(term) ||
-          p.category.toLowerCase().includes(term)
-      );
-    }
-
-    if (params.sort === 'price_asc') {
-      list.sort((a, b) => a.price - b.price);
-    } else if (params.sort === 'price_desc') {
-      list.sort((a, b) => b.price - a.price);
-    } else if (params.sort === 'name') {
-      list.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (params.sort === 'newest') {
-      list.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
-    } else {
-      list.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
-    }
-
-    return { products: list, total: list.length, page: params.page || 1 };
+    return {
+      products: normalized,
+      total: typeof data.total === 'number' ? data.total : normalized.length,
+      page: params.page || 1,
+    };
   },
 
   async getProductById(id: string | number): Promise<Product> {
-    try {
-      const response = await fetch(API_ENDPOINTS.productById(id), {
-        method: 'GET',
-        headers: getHeaders(),
-      });
-      if (response.ok) {
-        const raw = await response.json();
-        const p = raw.product || raw;
-        return {
-          ...p,
-          id: p.id,
-          name: p.name || 'Product',
-          category: p.category || (p.category_id ? `Category ${p.category_id}` : 'General'),
-          price: typeof p.price === 'string' ? parseFloat(p.price) : (p.price ?? 0),
-          stock: typeof p.stock === 'string' ? parseInt(p.stock, 10) : (p.stock ?? 0),
-          description: p.description || '',
-          details: p.details || (p.description ? [p.description] : []),
-          specs: p.specs || [],
-          image: p.image || getProductPlaceholderSvg(p.name || 'Product', p.category || 'Goods'),
-          rating: p.rating ?? 4.8,
-          reviewCount: p.reviewCount ?? 12,
-          isFeatured: Boolean(p.isFeatured),
-          sku: p.sku || `SKU-${p.id}`,
-          createdAt: p.createdAt || p.created_at || new Date().toISOString(),
-        };
-      }
-    } catch {
-      // Offline fallback
+    const response = await fetch(API_ENDPOINTS.productById(id), {
+      method: 'GET',
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await getErrorMessage(response, `Product #${id} was not found.`)
+      );
     }
 
-    const found = storedProducts.find(p => String(p.id) === String(id));
-    if (!found) throw new Error(`Product #${id} was not found.`);
-    return found;
+    const raw = await response.json();
+    const p = raw.product || raw;
+
+    return {
+      ...p,
+      id: p.id,
+      name: p.name || 'Product',
+      category: p.category || 'General',
+      price: Number(p.price ?? 0),
+      stock: Number(p.stock ?? 0),
+      description: p.description || '',
+      details: p.details || (p.description ? [p.description] : []),
+      specs: p.specs || [],
+      image: p.image || getProductPlaceholderSvg(p.name || 'Product', p.category || 'Goods'),
+      rating: p.rating ?? 0,
+      reviewCount: p.reviewCount ?? 0,
+      isFeatured: Boolean(p.isFeatured),
+      sku: p.sku || `SKU-${p.id}`,
+      createdAt: p.createdAt || p.created_at || new Date().toISOString(),
+    };
   },
 
   async createProduct(productData: Omit<Product, 'id'>): Promise<Product> {
@@ -638,66 +406,64 @@ export const api = {
   },
 
   async updateProduct(id: string | number, updates: Partial<Product>): Promise<Product> {
-    try {
-      const res = await fetch(API_ENDPOINTS.productById(id), {
-        method: 'PUT',
-        headers: getHeaders(),
-        body: JSON.stringify(updates),
-      });
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+    const response = await fetch(API_ENDPOINTS.productById(id), {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(updates),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await getErrorMessage(response, 'Failed to update product')
+      );
     }
 
-    const idx = storedProducts.findIndex(p => String(p.id) === String(id));
-    if (idx === -1) throw new Error(`Product #${id} does not exist`);
-
-    const updated = { ...storedProducts[idx], ...updates };
-    storedProducts[idx] = updated;
-    savePersisted(PRODUCTS_KEY, storedProducts);
-    return updated;
+    return await response.json();
   },
 
   async deleteProduct(id: string | number): Promise<void> {
-    try {
-      await fetch(API_ENDPOINTS.productById(id), {
-        method: 'DELETE',
-        headers: getHeaders(),
-      });
-    } catch {
-      // Fallback
-    }
+    const response = await fetch(API_ENDPOINTS.productById(id), {
+      method: 'DELETE',
+      headers: getHeaders(),
+    });
 
-    storedProducts = storedProducts.filter(p => String(p.id) !== String(id));
-    savePersisted(PRODUCTS_KEY, storedProducts);
+    if (!response.ok) {
+      throw new Error(
+        await getErrorMessage(response, 'Failed to delete product')
+      );
+    }
   },
+  // -------------------------------------------------------------
+  // Categories Management
+  // -------------------------------------------------------------
 
-  // -------------------------------------------------------------
-  // Categories
-  // -------------------------------------------------------------
   async getCategories(): Promise<Category[]> {
-    try {
-      const response = await fetch(API_ENDPOINTS.categories, {
-        method: 'GET',
-        headers: getHeaders(),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        const rawList: any[] = Array.isArray(data) ? data : (data.categories || []);
-        if (rawList.length > 0) {
-          return rawList.map((c: any) => ({
-            id: c.id,
-            name: c.name,
-            slug: c.slug || c.name.toLowerCase().replace(/\s+/g, '-'),
-            description: c.description || '',
-            itemCount: typeof c.itemCount === 'number' ? c.itemCount : (typeof c.item_count === 'number' ? c.item_count : 0),
-          }));
-        }
-      }
-    } catch {
-      // Fallback
+    const response = await fetch(API_ENDPOINTS.categories, {
+      method: 'GET',
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await getErrorMessage(response, 'Failed to load categories')
+      );
     }
-    return storedCategories;
+
+    const data = await response.json();
+
+    const rawList: any[] = Array.isArray(data)
+      ? data
+      : (data.categories || []);
+
+    return rawList.map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug || c.name.toLowerCase().replace(/\s+/g, '-'),
+      description: c.description || '',
+      itemCount: typeof c.itemCount === 'number'
+        ? c.itemCount
+        : (typeof c.item_count === 'number' ? c.item_count : 0),
+    }));
   },
 
   async createCategory(cat: {
@@ -706,21 +472,20 @@ export const api = {
   }): Promise<Category> {
     const response = await fetch(`${API_ENDPOINTS.categories}/create`, {
       method: 'POST',
-      headers: {
-        ...getHeaders(),
-        'Content-Type': 'application/json',
-      },
+      headers: getHeaders(),
       body: JSON.stringify({
         name: cat.name,
         description: cat.description || '',
       }),
     });
 
-    const data = await response.json().catch(() => null);
-
     if (!response.ok) {
-      throw new Error(data || 'Failed to create category');
+      throw new Error(
+        await getErrorMessage(response, 'Failed to create category')
+      );
     }
+
+    const data = await response.json();
 
     return {
       id: data.id,
@@ -729,6 +494,19 @@ export const api = {
       description: data.description || '',
       itemCount: 0,
     };
+  },
+
+  async deleteCategory(id: string | number): Promise<void> {
+    const response = await fetch(`${API_ENDPOINTS.categories}/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await getErrorMessage(response, 'Failed to delete category')
+      );
+    }
   },
   // -------------------------------------------------------------
   // Addresses Management
@@ -840,63 +618,19 @@ export const api = {
     paymentMethod: 'credit_card' | 'cash_on_delivery' | 'bank_transfer';
     notes?: string;
   }): Promise<Order> {
-    try {
-      const res = await fetch(API_ENDPOINTS.orders, {
-        method: 'POST',
-        headers: getHeaders(),
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) return await res.json();
-    } catch {
-      // Fallback
+    const response = await fetch(API_ENDPOINTS.orders, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await getErrorMessage(response, 'Failed to create order')
+      );
     }
 
-    const subtotal = payload.items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-    const shippingFee = subtotal >= 100 ? 0 : 15;
-    const totalAmount = subtotal + shippingFee;
-
-    const orderNumber = `SC-${Math.floor(10000 + Math.random() * 90000)}`;
-
-    const newOrder: Order = {
-      id: `ord-${Date.now()}`,
-      orderNumber,
-      userId: payload.userId,
-      userName: payload.userName,
-      userEmail: payload.userEmail,
-      items: payload.items.map((i, idx) => ({
-        id: `ord-item-${Date.now()}-${idx}`,
-        productId: i.product.id,
-        productName: i.product.name,
-        productPrice: i.product.price,
-        productImage: i.product.image,
-        quantity: i.quantity,
-        totalPrice: i.product.price * i.quantity,
-      })),
-      shippingAddress: payload.shippingAddress,
-      paymentMethod: payload.paymentMethod,
-      subtotal,
-      shippingFee,
-      totalAmount,
-      status: 'pending',
-      trackingNumber: `TRK-${Math.floor(10000000 + Math.random() * 90000000)}-US`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      notes: payload.notes,
-    };
-
-    // Deduct stock from products
-    payload.items.forEach(item => {
-      const pIdx = storedProducts.findIndex(p => String(p.id) === String(item.product.id));
-      if (pIdx !== -1) {
-        storedProducts[pIdx].stock = Math.max(0, storedProducts[pIdx].stock - item.quantity);
-      }
-    });
-    savePersisted(PRODUCTS_KEY, storedProducts);
-
-    storedOrders = [newOrder, ...storedOrders];
-    savePersisted(ORDERS_KEY, storedOrders);
-
-    return newOrder;
+    return await response.json();
   },
 
   async updateOrderStatus(

@@ -21,9 +21,12 @@ func SetupRoutes(conn *pgxpool.Pool) {
 	// Authenticated user
 	http.Handle("/api/auth/me", middleware.AuthMiddleware(handlers.GetCurrentUser(conn)))
 
-	// Public category and product listing
+	// Public category listing
 	http.HandleFunc("/api/categories", handlers.GetCategories(conn))
+
+	// Admin-only category management
 	http.Handle("/api/categories/create", middleware.AdminMiddleware(handlers.CreateCategory(conn)))
+	http.Handle("/api/categories/", middleware.AdminMiddleware(handlers.DeleteCategory(conn)))
 
 	http.HandleFunc("/api/products", handlers.GetProducts(conn))
 	http.Handle("/api/products/create", middleware.AdminMiddleware(handlers.CreateProduct(conn)))

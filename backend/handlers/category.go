@@ -6,6 +6,9 @@ import (
 	"fmt"
 	"net/http"
 
+	"strconv"
+	"strings"
+
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -95,5 +98,35 @@ func CreateCategory(conn *pgxpool.Pool) http.HandlerFunc {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
 		json.NewEncoder(w).Encode(response)
+	}
+}
+func DeleteCategory(conn *pgxpool.Pool) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		idStr := strings.TrimPrefix(r.URL.Path, "/api/categories/")
+
+		id, err := strconv.ParseInt(idStr, 10, 64)
+		if err != nil || id <= 0 {
+			http.Error(w, "Invalid category ID", http.StatusBadRequest)
+			return
+		}
+
+		result, err := conn.Exec(
+			context.Background(),
+			"DELETE FROM categories WHERE id = $1",
+			id,
+		)
+
+		if err != nil {
+			fmt.Println("DELETE CATEGORY DATABASE ERROR:", err)
+			http.Error(w, "Failed to delete category. It may contain products.", http.StatusConflict)
+			return
+		}
+
+		if result.RowsAffected() == 0 {
+			http.Error(w, "Category not found", http.StatusNotFound)
+			return
+		}
+
+		w.WriteHeader(http.StatusNoContent)
 	}
 }

@@ -13,7 +13,7 @@ interface HomeProps {
 }
 
 export const Home: React.FC<HomeProps> = ({ onNavigate, onViewDetails }) => {
-  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+  const [recentProducts, setRecentProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,13 +21,29 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onViewDetails }) => {
   const loadData = async () => {
     setIsLoading(true);
     setError(null);
+
     try {
-      const [prodRes, catRes] = await Promise.all([
-        api.getProducts({ limit: 4 }),
-        api.getCategories(),
-      ]);
-      setFeaturedProducts(prodRes.products.slice(0, 4));
+      const catRes = await api.getCategories();
       setCategories(catRes);
+
+      const savedIds: (string | number)[] = JSON.parse(
+        localStorage.getItem('smartcart_recently_viewed') || '[]'
+      );
+
+      const products = await Promise.all(
+        savedIds.map(async (id) => {
+          try {
+            return await api.getProductById(id);
+          } catch {
+            return null;
+          }
+        })
+      );
+
+      setRecentProducts(
+        products.filter((product): product is Product => product !== null)
+      );
+
     } catch (err: any) {
       setError(err.message || 'Failed to retrieve catalog data from Go REST API.');
     } finally {
@@ -113,17 +129,18 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onViewDetails }) => {
         </div>
       </section>
 
-      {/* 3. Featured Products Section */}
+      {/* 3. Recently Viewed Products Section */}
       <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-8">
           <div>
             <span className="text-xs uppercase tracking-wider text-[#6B7280] font-semibold">
-              Curated Selection
+              Your Browsing History
             </span>
             <h2 className="text-2xl font-bold tracking-tight text-[#171717] mt-1">
-              Featured Products
+              Recently Viewed Products
             </h2>
           </div>
+
           <button
             onClick={() => onNavigate('/products')}
             className="text-xs font-semibold text-slate-900 hover:text-slate-600 transition-colors hidden sm:inline-flex items-center gap-1.5"
@@ -140,15 +157,32 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onViewDetails }) => {
             message={error}
             onRetry={loadData}
           />
-        ) : (
+        ) : recentProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product) => (
+            {recentProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 onViewDetails={onViewDetails}
               />
             ))}
+          </div>
+        ) : (
+          <div className="text-center py-12 border border-dashed border-[#E5E7EB] rounded-xl">
+            <h3 className="text-base font-semibold text-[#171717]">
+              No recently viewed products
+            </h3>
+            <p className="text-sm text-[#6B7280] mt-2">
+              Explore our collection and the products you view will appear here.
+            </p>
+            <Button
+              variant="primary"
+              size="md"
+              onClick={() => onNavigate('/products')}
+              rightIcon={<ArrowRight className="w-4 h-4" />}
+            >
+              Explore Products
+            </Button>
           </div>
         )}
       </section>

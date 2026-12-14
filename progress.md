@@ -1,119 +1,111 @@
-# Internship Progress - December 12, 2026
+# Internship Progress - December 14, 2026
 
 ## What I Worked On Today
 
 Today, I continued developing my **SmartCart E-Commerce Web Application** using React.js, Go (Golang), and PostgreSQL.
 
-I mainly focused on resolving database connection issues, improving backend database connection management, and integrating the frontend with the Go backend.
+I mainly focused on improving category management, cleaning up sample database records, and connecting the category functionality directly with PostgreSQL.
 
-I also tested the Categories API and successfully implemented adding a new product through the application.
+I also worked on implementing the delete-category functionality by adding an API function in the frontend and creating the corresponding handler in the Admin interface.
 
 ## What I Learned
 
 Today I learned:
 
-- How PostgreSQL connection pooling works.
-- Introduction to `pgxpool` in Go.
-- Difference between individual database connections and connection pooling.
-- How to manage multiple database connections efficiently.
-- How to resolve database connection issues such as `conn busy`.
-- How to configure database connections in Go.
-- How to update handler connection types.
-- How to build and run a Go backend application.
-- How to test REST API endpoints.
-- How to connect a React frontend with a Go backend.
-- How frontend requests interact with backend APIs.
-- How product information is stored in PostgreSQL.
+- How to clean and manage sample data in PostgreSQL.
+- How to connect category management directly with a database.
+- How frontend API functions communicate with backend endpoints.
+- How to implement delete functionality in a React application.
+- How to manage category operations in an Admin dashboard.
+- How to connect frontend event handlers with API functions.
+- How to organize API functions for better code management.
+- How CRUD operations work in category management.
+- How React components interact with backend APIs.
+- Importance of maintaining consistency between frontend and database data.
 
 ## What I Implemented
 
-Today, I successfully completed the following tasks:
+Today, I completed the following tasks:
 
-- Fixed the `conn busy` database connection issue.
-- Migrated database connections to `pgxpool`.
-- Updated handler connection types to support the new connection pool.
-- Successfully built the Go backend.
-- Started the Go backend server successfully.
-- Tested the Categories API.
-- Connected the React frontend with the Go backend.
-- Successfully added a new product through the application.
-- Verified the product creation functionality.
+- Cleaned up the sample database data.
+- Connected categories directly to PostgreSQL.
+- Added the delete-category API function in the frontend.
+- Added the delete-category handler in `admin.tsx`.
+- Improved the existing category management structure.
+- Worked on connecting Admin category operations with the database.
 
 ## How I Implemented It
 
-Initially, I encountered a `conn busy` error while working with PostgreSQL database connections in the Go backend.
+First, I cleaned up the existing sample data from the PostgreSQL database to maintain a proper database structure.
 
-To resolve this issue, I migrated the database connection management to `pgxpool`, which provides connection pooling and allows the application to manage multiple database connections efficiently.
+Next, I connected the category functionality directly with PostgreSQL so that category information could be managed using actual database records.
 
-I also updated the handler connection types to work with the new connection pool.
+After that, I added a delete-category API function in the frontend to handle category deletion requests.
 
-After making these changes, I built the Go backend and started the server successfully.
+I also implemented the delete-category handler in `admin.tsx` to connect the Admin interface with the API function.
 
-I then tested the Categories API to verify that the backend could retrieve category information from PostgreSQL.
-
-Next, I connected the React frontend with the Go backend through REST API endpoints.
-
-Finally, I tested the product creation functionality through the frontend and successfully added a new product to the application.
-
-### Application Architecture
+The basic category deletion flow is:
 
 ```text
-       React Frontend
+       Admin Dashboard
               |
               v
-          REST API
+      Select Category
+              |
+              v
+      Delete Category
+              |
+              v
+      Frontend API Function
               |
               v
          Go Backend
               |
               v
-           pgxpool
-              |
-              v
        PostgreSQL Database
               |
               v
-        Stored Products
+      Category Management
 ```
 
-## Any Problems or Errors I Faced
+This helps connect the Admin dashboard with the backend and database for category management.
 
-- Encountered a `conn busy` error while accessing the PostgreSQL database.
-- Database connection management was causing issues during backend operations.
-- Existing handler connection types needed to be updated after migrating to `pgxpool`.
-- Needed to verify that the backend APIs were working correctly after the database connection changes.
-- Needed to ensure proper communication between the React frontend and Go backend.
+## Any Problems or Errors You Faced
+
+- Needed to clean up existing sample database records before continuing development.
+- Had to ensure that category information was connected directly to PostgreSQL.
+- Needed to organize the frontend API function for category deletion.
+- Had to connect the delete-category handler with the existing Admin interface.
+- Needed to maintain proper communication between the frontend and backend.
 
 ## How I Solved Them
 
-I resolved the database connection issue by migrating the database connection implementation to `pgxpool`.
+I cleaned up the sample database data and worked on connecting category operations directly with PostgreSQL.
 
-I updated the relevant handler connection types to support the connection pool properly.
+I added a separate delete-category API function to organize the frontend API communication.
 
-After making the necessary changes, I rebuilt the Go backend and verified that the server started successfully.
+I also added the corresponding handler in `admin.tsx` to manage the delete-category operation from the Admin interface.
 
-I tested the Categories API to confirm that database operations were working correctly.
-
-Finally, I connected the frontend with the backend and tested product creation successfully through the application.
+By separating the API function and handler, I improved the organization of the category management functionality.
 
 ## What I Plan to Work On Next
 
-Next, I plan to continue developing the SmartCart E-Commerce application and improve the existing product and category management functionality.
+Next, I plan to continue improving the category management and Admin functionalities in SmartCart.
 
 My upcoming tasks include:
 
-- Implementing product update functionality.
-- Implementing product deletion functionality.
-- Improving product listing and product details.
-- Testing category management APIs.
-- Improving frontend and backend integration.
-- Testing database operations.
-- Implementing product search functionality.
-- Improving backend error handling.
-- Testing all existing API endpoints.
-- Continuing development of Customer and Admin functionalities.
+- Complete and test category deletion functionality.
+- Verify category deletion in PostgreSQL.
+- Implement category update functionality.
+- Improve category creation and management.
+- Ensure proper synchronization between frontend and database.
+- Improve API error handling.
+- Test Admin category management operations.
+- Continue developing product management functionality.
+- Improve overall Admin dashboard functionality.
+- Test the complete frontend and backend integration.
 
-My goal is to make SmartCart a fully functional e-commerce application with reliable database connectivity, efficient backend operations, and smooth frontend integration.
+My goal is to make the SmartCart Admin dashboard fully functional with proper category and product management using React, Go, and PostgreSQL.
 
 ---
 
