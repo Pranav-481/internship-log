@@ -250,9 +250,6 @@ export const Admin: React.FC = () => {
             <span className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">
               Administration & Operations
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-white font-medium">
-              Go REST API / PostgreSQL
-            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171717] mt-1">
             Product & Store Management
@@ -468,8 +465,19 @@ export const Admin: React.FC = () => {
                     {cat.description || 'No description provided.'}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                  <span className="font-mono">Slug: {cat.slug}</span>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-slate-400">
+                    Slug: {cat.slug}
+                  </span>
+
+                  <button
+                    onClick={() => handleDeleteCategory(cat.id, cat.name)}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                    title="Delete Category"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Delete
+                  </button>
                 </div>
               </div>
             ))}

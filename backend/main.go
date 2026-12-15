@@ -7,9 +7,16 @@ import (
 
 	"backend/config"
 	"backend/routes"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env file:", err)
+	}
+
 	pool := config.ConnectDatabase()
 	defer pool.Close()
 

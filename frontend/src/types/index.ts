@@ -27,7 +27,7 @@ export interface User {
   id: string | number;
   name: string;
   email: string;
-  role: 'customer' | 'admin';
+  role: 'owner' | 'admin' | 'customer';
   phone?: string;
   created_at?: string;
 }

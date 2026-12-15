@@ -800,6 +800,79 @@ export const api = {
     ];
   },
 
+  // -------------------------------------------------------------
+  // Owner Management
+  // -------------------------------------------------------------
+
+  async getOwnerUsers(): Promise<User[]> {
+    const response = await fetch(`${API_BASE_URL}/owner/users`, {
+      method: 'GET',
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      throw new Error(await getErrorMessage(response, 'Failed to load users'));
+    }
+
+    const data = await response.json();
+
+    return (Array.isArray(data) ? data : data.users || []).map((u: any) => ({
+      id: u.id,
+      name: u.name || 'Registered User',
+      email: u.email || '',
+      role: u.role || 'customer',
+      created_at: u.created_at || u.CreatedAt || '',
+    }));
+  },
+
+  async ownerCreateUser(payload: {
+    name: string;
+    email: string;
+    password: string;
+    role: 'admin' | 'customer';
+  }): Promise<User> {
+    const response = await fetch(`${API_BASE_URL}/owner/users/create`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(await getErrorMessage(response, 'Failed to create account'));
+    }
+
+    return await response.json();
+  },
+
+  async ownerUpdateUserRole(userId: number, role: 'admin' | 'customer'): Promise<void> {
+    const response = await fetch(`${API_BASE_URL}/owner/users/role`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify({
+        user_id: userId,
+        role,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(await getErrorMessage(response, 'Failed to update user role'));
+    }
+  },
+
+  async ownerDeleteUser(userId: number): Promise<void> {
+    const response = await fetch(`${API_BASE_URL}/owner/users/delete`, {
+      method: 'DELETE',
+      headers: getHeaders(),
+      body: JSON.stringify({
+        user_id: userId,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(await getErrorMessage(response, 'Failed to delete user'));
+    }
+  },
+
   logout(): void {
     authStorage.removeToken();
     authStorage.removeUser();

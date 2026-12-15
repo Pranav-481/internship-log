@@ -15,6 +15,7 @@ import { Checkout } from './pages/Checkout';
 import { Orders } from './pages/Orders';
 import { OrderDetails } from './pages/OrderDetails';
 import { Admin } from './pages/Admin';
+import { Owner } from './pages/Owner';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { AuthSelection } from './pages/AuthSelection';
@@ -119,6 +120,11 @@ export function App() {
     // 8. Admin Management: /admin
     if (currentPath === '/admin') {
       return <Admin />;
+    }
+
+    // 9. Owner Management: /owner
+    if (currentPath === '/owner') {
+      return <Owner />;
     }
 
     // Login Selection

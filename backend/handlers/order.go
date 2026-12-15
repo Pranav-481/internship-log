@@ -315,7 +315,7 @@ FROM orders`
 		var rows pgx.Rows
 		var err error
 
-		if role == "admin" {
+		if role == "admin" || role == "owner" {
 			rows, err = conn.Query(
 				context.Background(),
 				query+` ORDER BY id DESC`,
