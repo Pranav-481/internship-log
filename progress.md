@@ -1,114 +1,139 @@
-# Internship Progress - December 14, 2026
+# Internship Progress - December 15, 2026
 
 ## What I Worked On Today
 
 Today, I continued developing my **SmartCart E-Commerce Web Application** using React.js, Go (Golang), and PostgreSQL.
 
-I mainly focused on improving category management, cleaning up sample database records, and connecting the category functionality directly with PostgreSQL.
+I mainly focused on developing a separate Owner Dashboard with restricted access and implementing account management functionality for Admin and Customer users.
 
-I also worked on implementing the delete-category functionality by adding an API function in the frontend and creating the corresponding handler in the Admin interface.
+I also worked on connecting Owner APIs with the frontend, configuring backend environment variables, and establishing a successful PostgreSQL database connection.
+
+Additionally, I integrated Owner Dashboard access into the profile dropdown and successfully tested Owner login functionality.
 
 ## What I Learned
 
 Today I learned:
 
-- How to clean and manage sample data in PostgreSQL.
-- How to connect category management directly with a database.
-- How frontend API functions communicate with backend endpoints.
-- How to implement delete functionality in a React application.
-- How to manage category operations in an Admin dashboard.
-- How to connect frontend event handlers with API functions.
-- How to organize API functions for better code management.
-- How CRUD operations work in category management.
-- How React components interact with backend APIs.
-- Importance of maintaining consistency between frontend and database data.
+- How to create a separate dashboard for application owners.
+- How to implement role-based access control.
+- Difference between Owner, Admin, and Customer permissions.
+- How to restrict dashboard access based on user roles.
+- How to implement account creation and deletion.
+- How to manage user roles dynamically.
+- How frontend applications communicate with backend APIs.
+- How to connect Owner APIs with React components.
+- How to configure environment variables using `.env` files.
+- How Go loads backend environment configurations.
+- How to establish PostgreSQL database connectivity.
+- How to manage different user roles in a full-stack application.
 
 ## What I Implemented
 
-Today, I completed the following tasks:
+Today, I successfully implemented the following functionalities:
 
-- Cleaned up the sample database data.
-- Connected categories directly to PostgreSQL.
-- Added the delete-category API function in the frontend.
-- Added the delete-category handler in `admin.tsx`.
-- Improved the existing category management structure.
-- Worked on connecting Admin category operations with the database.
+- Created a separate Owner Dashboard.
+- Implemented Owner-only dashboard access.
+- Added Admin and Customer account management.
+- Implemented account creation functionality.
+- Implemented user role-changing functionality.
+- Implemented account deletion functionality.
+- Connected Owner APIs to the React frontend.
+- Configured backend `.env` loading.
+- Successfully connected the Go backend with PostgreSQL.
+- Added Owner Dashboard access to the profile dropdown.
+- Successfully tested and confirmed Owner login.
 
 ## How I Implemented It
 
-First, I cleaned up the existing sample data from the PostgreSQL database to maintain a proper database structure.
+First, I created a separate Owner Dashboard to manage Admin and Customer accounts independently.
 
-Next, I connected the category functionality directly with PostgreSQL so that category information could be managed using actual database records.
+I implemented role-based access control to ensure that only authorized Owner accounts can access the Owner Dashboard.
 
-After that, I added a delete-category API function in the frontend to handle category deletion requests.
+Next, I developed account management functionality that allows the Owner to create accounts, change user roles, and delete accounts.
 
-I also implemented the delete-category handler in `admin.tsx` to connect the Admin interface with the API function.
+I connected the Owner APIs with the React frontend to enable communication between the dashboard and the Go backend.
 
-The basic category deletion flow is:
+I also configured the backend `.env` file loading to manage database connection settings and other environment configurations.
+
+After configuring the backend, I successfully established the PostgreSQL connection and tested the Owner login functionality.
+
+Finally, I added Owner Dashboard navigation to the profile dropdown to make dashboard access easier for authorized Owner users.
+
+### Application Architecture
 
 ```text
-       Admin Dashboard
-              |
-              v
-      Select Category
-              |
-              v
-      Delete Category
-              |
-              v
-      Frontend API Function
-              |
-              v
-         Go Backend
-              |
-              v
-       PostgreSQL Database
-              |
-              v
-      Category Management
+              SmartCart
+                  |
+                  v
+            Authentication
+                  |
+                  v
+             User Roles
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+     Owner      Admin     Customer
+       |          |          |
+       v          v          v
+ Owner         Admin     Customer
+Dashboard    Dashboard   Dashboard
+       |
+       v
+ Account Management
+       |
+       v
+    Go Backend
+       |
+       v
+   REST APIs
+       |
+       v
+ PostgreSQL Database
 ```
 
-This helps connect the Admin dashboard with the backend and database for category management.
+## Any Problems or Errors I Faced
 
-## Any Problems or Errors You Faced
-
-- Needed to clean up existing sample database records before continuing development.
-- Had to ensure that category information was connected directly to PostgreSQL.
-- Needed to organize the frontend API function for category deletion.
-- Had to connect the delete-category handler with the existing Admin interface.
-- Needed to maintain proper communication between the frontend and backend.
+- Configuring backend environment variables correctly.
+- Establishing a proper PostgreSQL database connection.
+- Managing separate access permissions for Owner, Admin, and Customer roles.
+- Connecting the newly created Owner APIs with the frontend.
+- Ensuring that Owner Dashboard access was restricted to authorized users.
+- Integrating Owner Dashboard navigation into the existing profile dropdown.
 
 ## How I Solved Them
 
-I cleaned up the sample database data and worked on connecting category operations directly with PostgreSQL.
+I configured the backend `.env` loading to ensure that the required environment variables were available to the Go application.
 
-I added a separate delete-category API function to organize the frontend API communication.
+I verified the PostgreSQL connection and confirmed that the backend could communicate with the database successfully.
 
-I also added the corresponding handler in `admin.tsx` to manage the delete-category operation from the Admin interface.
+I implemented role-based access restrictions to separate Owner, Admin, and Customer permissions.
 
-By separating the API function and handler, I improved the organization of the category management functionality.
+I connected the Owner APIs with the frontend and integrated the dashboard navigation into the profile dropdown.
+
+Finally, I tested the Owner login functionality and confirmed that the Owner Dashboard was accessible successfully.
 
 ## What I Plan to Work On Next
 
-Next, I plan to continue improving the category management and Admin functionalities in SmartCart.
+Next, I plan to continue improving the Owner Dashboard and strengthen the overall role-based authentication system.
 
 My upcoming tasks include:
 
-- Complete and test category deletion functionality.
-- Verify category deletion in PostgreSQL.
-- Implement category update functionality.
-- Improve category creation and management.
-- Ensure proper synchronization between frontend and database.
-- Improve API error handling.
-- Test Admin category management operations.
-- Continue developing product management functionality.
-- Improve overall Admin dashboard functionality.
-- Test the complete frontend and backend integration.
+- Testing Owner account management functionality.
+- Improving Admin and Customer account management.
+- Verifying role-changing functionality.
+- Testing account creation and deletion.
+- Strengthening Owner-only route protection.
+- Improving authentication and authorization.
+- Testing API responses and error handling.
+- Improving the Owner Dashboard UI.
+- Verifying database updates after account operations.
+- Testing the complete Owner, Admin, and Customer workflows.
 
-My goal is to make the SmartCart Admin dashboard fully functional with proper category and product management using React, Go, and PostgreSQL.
+My goal is to develop a secure and fully functional Owner Dashboard that provides complete control over Admin and Customer account management in the SmartCart application.
 
 ---
 
 **Project:** SmartCart - E-Commerce Web Application
 
-**Technology Stack:** React.js, TypeScript, Go (Golang), PostgreSQL, pgxpool, REST APIs.
+**Technology Stack:** React.js, TypeScript, Go (Golang), PostgreSQL, REST APIs, JWT Authentication.
