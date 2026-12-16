@@ -242,6 +242,8 @@ export interface ProductQueryParams {
   category?: string;
   search?: string;
   sort?: 'price_asc' | 'price_desc' | 'name' | 'featured' | 'newest';
+  minPrice?: number;
+  maxPrice?: number;
   page?: number;
   limit?: number;
 }
@@ -257,10 +259,29 @@ export const api = {
       query.append('category', params.category);
     }
 
-    if (params.search) query.append('search', params.search);
-    if (params.sort) query.append('sort', params.sort);
-    if (params.page) query.append('page', String(params.page));
-    if (params.limit) query.append('limit', String(params.limit));
+    if (params.search) {
+      query.append('search', params.search);
+    }
+
+    if (params.sort) {
+      query.append('sort', params.sort);
+    }
+
+    if (params.minPrice !== undefined && params.minPrice >= 0) {
+      query.append('minPrice', String(params.minPrice));
+    }
+
+    if (params.maxPrice !== undefined && params.maxPrice >= 0) {
+      query.append('maxPrice', String(params.maxPrice));
+    }
+
+    if (params.page) {
+      query.append('page', String(params.page));
+    }
+
+    if (params.limit) {
+      query.append('limit', String(params.limit));
+    }
 
     const response = await fetch(`${API_ENDPOINTS.products}?${query.toString()}`, {
       method: 'GET',
@@ -365,14 +386,12 @@ export const api = {
       price: Number(productData.price),
       stock: Number(productData.stock),
       category_id: Number(category.id),
+      image: productData.image || null,
     };
 
     const response = await fetch(`${API_ENDPOINTS.products}/create`, {
       method: 'POST',
-      headers: {
-        ...getHeaders(),
-        'Content-Type': 'application/json',
-      },
+      headers: getHeaders(),
       body: JSON.stringify(requestBody),
     });
 
@@ -393,7 +412,7 @@ export const api = {
       description: data.description || productData.description || '',
       details: productData.details || [],
       specs: productData.specs || [],
-      image: productData.image || getProductPlaceholderSvg(
+      image: data.image || productData.image || getProductPlaceholderSvg(
         data.name || productData.name,
         data.category || category.name
       ),
@@ -406,10 +425,48 @@ export const api = {
   },
 
   async updateProduct(id: string | number, updates: Partial<Product>): Promise<Product> {
+    const existingProduct = await this.getProductById(id);
+
+    const categoriesResponse = await fetch(API_ENDPOINTS.categories, {
+      method: 'GET',
+      headers: getHeaders(),
+    });
+
+    if (!categoriesResponse.ok) {
+      throw new Error('Failed to load categories');
+    }
+
+    const categoriesData = await categoriesResponse.json();
+
+    const categories: any[] = Array.isArray(categoriesData)
+      ? categoriesData
+      : (categoriesData.categories || []);
+
+    const selectedCategory = updates.category ?? existingProduct.category;
+
+    const category = categories.find(
+      (c: any) =>
+        String(c.id) === String(selectedCategory) ||
+        String(c.name).toLowerCase() === String(selectedCategory).toLowerCase()
+    );
+
+    if (!category) {
+      throw new Error(`Category "${selectedCategory}" was not found.`);
+    }
+
+    const requestBody = {
+      name: updates.name ?? existingProduct.name,
+      description: updates.description ?? existingProduct.description ?? '',
+      price: Number(updates.price ?? existingProduct.price),
+      stock: Number(updates.stock ?? existingProduct.stock),
+      category_id: Number(category.id),
+      image: updates.image ?? existingProduct.image ?? null,
+    };
+
     const response = await fetch(API_ENDPOINTS.productById(id), {
       method: 'PUT',
       headers: getHeaders(),
-      body: JSON.stringify(updates),
+      body: JSON.stringify(requestBody),
     });
 
     if (!response.ok) {

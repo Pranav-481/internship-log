@@ -17,11 +17,50 @@ type ProductRequest struct {
 	Price       float64 `json:"price"`
 	Stock       int     `json:"stock"`
 	CategoryID  int64   `json:"category_id"`
+	Image       *string `json:"image"`
 }
 
 func GetProducts(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+
+		category := strings.TrimSpace(r.URL.Query().Get("category"))
 		search := strings.TrimSpace(r.URL.Query().Get("search"))
+		sort := strings.TrimSpace(r.URL.Query().Get("sort"))
+
+		minPriceText := strings.TrimSpace(r.URL.Query().Get("minPrice"))
+		maxPriceText := strings.TrimSpace(r.URL.Query().Get("maxPrice"))
+
+		if strings.EqualFold(category, "all") {
+			category = ""
+		}
+
+		var minPrice interface{}
+		var maxPrice interface{}
+
+		if minPriceText != "" {
+			value, err := strconv.ParseFloat(minPriceText, 64)
+			if err != nil || value < 0 {
+				http.Error(w, "Invalid minimum price", http.StatusBadRequest)
+				return
+			}
+			minPrice = value
+		}
+
+		if maxPriceText != "" {
+			value, err := strconv.ParseFloat(maxPriceText, 64)
+			if err != nil || value < 0 {
+				http.Error(w, "Invalid maximum price", http.StatusBadRequest)
+				return
+			}
+			maxPrice = value
+		}
+
+		if minPrice != nil && maxPrice != nil {
+			if minPrice.(float64) > maxPrice.(float64) {
+				http.Error(w, "Minimum price cannot exceed maximum price", http.StatusBadRequest)
+				return
+			}
+		}
 
 		query := `
 			SELECT
@@ -31,38 +70,47 @@ func GetProducts(conn *pgxpool.Pool) http.HandlerFunc {
 				p.price,
 				p.stock,
 				p.category_id,
+				p.image,
 				c.name AS category,
 				p.created_at
 			FROM products p
 			LEFT JOIN categories c ON p.category_id = c.id
+			WHERE
+				($1 = '' OR c.name ILIKE $1 OR c.id::text = $1)
+				AND
+				($2 = '' OR
+				 p.name ILIKE '%' || $2 || '%' OR
+				 p.description ILIKE '%' || $2 || '%' OR
+				 c.name ILIKE '%' || $2 || '%')
+				AND
+				($3::double precision IS NULL OR p.price >= $3)
+				AND
+				($4::double precision IS NULL OR p.price <= $4)
 		`
 
-		var rows pgx.Rows
-		var err error
+		orderBy := "p.id ASC"
 
-		if search != "" {
-			query += `
-				WHERE p.name ILIKE $1
-				   OR p.description ILIKE $1
-				   OR c.name ILIKE $1
-				ORDER BY p.id
-			`
-
-			rows, err = conn.Query(
-				context.Background(),
-				query,
-				"%"+search+"%",
-			)
-		} else {
-			query += `
-				ORDER BY p.id
-			`
-
-			rows, err = conn.Query(
-				context.Background(),
-				query,
-			)
+		switch sort {
+		case "price_asc":
+			orderBy = "p.price ASC"
+		case "price_desc":
+			orderBy = "p.price DESC"
+		case "name":
+			orderBy = "p.name ASC"
+		case "newest":
+			orderBy = "p.created_at DESC"
 		}
+
+		query += " ORDER BY " + orderBy
+
+		rows, err := conn.Query(
+			context.Background(),
+			query,
+			category,
+			search,
+			minPrice,
+			maxPrice,
+		)
 
 		if err != nil {
 			http.Error(w, "Failed to fetch products", http.StatusInternalServerError)
@@ -75,14 +123,15 @@ func GetProducts(conn *pgxpool.Pool) http.HandlerFunc {
 
 		for rows.Next() {
 			var (
-				id          int64
-				name        string
-				description *string
-				price       float64
-				stock       int
-				categoryID  *int64
-				category    *string
-				createdAt   interface{}
+				id           int64
+				name         string
+				description  *string
+				price        float64
+				stock        int
+				categoryID   *int64
+				image        *string
+				categoryName *string
+				createdAt    interface{}
 			)
 
 			err := rows.Scan(
@@ -92,7 +141,8 @@ func GetProducts(conn *pgxpool.Pool) http.HandlerFunc {
 				&price,
 				&stock,
 				&categoryID,
-				&category,
+				&image,
+				&categoryName,
 				&createdAt,
 			)
 
@@ -108,7 +158,8 @@ func GetProducts(conn *pgxpool.Pool) http.HandlerFunc {
 				"price":       price,
 				"stock":       stock,
 				"category_id": categoryID,
-				"category":    category,
+				"image":       image,
+				"category":    categoryName,
 				"created_at":  createdAt,
 			})
 		}
@@ -129,7 +180,7 @@ func GetProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 
 		productID, err := strconv.ParseInt(idText, 10, 64)
 
-		if err != nil {
+		if err != nil || productID <= 0 {
 			http.Error(w, "Invalid product ID", http.StatusBadRequest)
 			return
 		}
@@ -141,6 +192,7 @@ func GetProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 			price       float64
 			stock       int
 			categoryID  *int64
+			image       *string
 			category    *string
 			createdAt   interface{}
 		)
@@ -154,6 +206,7 @@ func GetProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 				p.price,
 				p.stock,
 				p.category_id,
+				p.image,
 				c.name AS category,
 				p.created_at
 			 FROM products p
@@ -167,6 +220,7 @@ func GetProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 			&price,
 			&stock,
 			&categoryID,
+			&image,
 			&category,
 			&createdAt,
 		)
@@ -188,6 +242,7 @@ func GetProductByID(conn *pgxpool.Pool) http.HandlerFunc {
 			"price":       price,
 			"stock":       stock,
 			"category_id": categoryID,
+			"image":       image,
 			"category":    category,
 			"created_at":  createdAt,
 		}
@@ -257,14 +312,15 @@ func CreateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 		err = conn.QueryRow(
 			context.Background(),
 			`INSERT INTO products
-				(name, description, price, stock, category_id)
-			 VALUES ($1, $2, $3, $4, $5)
+				(name, description, price, stock, category_id, image)
+			 VALUES ($1, $2, $3, $4, $5, $6)
 			 RETURNING id`,
 			product.Name,
 			product.Description,
 			product.Price,
 			product.Stock,
 			product.CategoryID,
+			product.Image,
 		).Scan(&id)
 
 		if err != nil {
@@ -290,6 +346,7 @@ func CreateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 			"price":       product.Price,
 			"stock":       product.Stock,
 			"category_id": product.CategoryID,
+			"image":       product.Image,
 			"category":    category,
 		}
 
@@ -299,17 +356,29 @@ func CreateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 		json.NewEncoder(w).Encode(response)
 	}
 }
+
 func UpdateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		id := r.URL.Path[len("/api/products/"):]
+		idText := strings.TrimPrefix(r.URL.Path, "/api/products/")
+
+		productID, err := strconv.ParseInt(idText, 10, 64)
+
+		if err != nil || productID <= 0 {
+			http.Error(w, "Invalid product ID", http.StatusBadRequest)
+			return
+		}
 
 		var product ProductRequest
 
-		err := json.NewDecoder(r.Body).Decode(&product)
+		err = json.NewDecoder(r.Body).Decode(&product)
+
 		if err != nil {
 			http.Error(w, "Invalid request body", http.StatusBadRequest)
 			return
 		}
+
+		product.Name = strings.TrimSpace(product.Name)
+		product.Description = strings.TrimSpace(product.Description)
 
 		if product.Name == "" {
 			http.Error(w, "Product name is required", http.StatusBadRequest)
@@ -326,7 +395,10 @@ func UpdateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 			return
 		}
 
-		var productID int64
+		var (
+			updatedID    int64
+			updatedImage *string
+		)
 
 		err = conn.QueryRow(
 			context.Background(),
@@ -335,29 +407,37 @@ func UpdateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 			     description = $2,
 			     price = $3,
 			     stock = $4,
-			     category_id = $5
-			 WHERE id = $6
-			 RETURNING id`,
+			     category_id = $5,
+			     image = COALESCE($6, image)
+			 WHERE id = $7
+			 RETURNING id, image`,
 			product.Name,
 			product.Description,
 			product.Price,
 			product.Stock,
 			product.CategoryID,
-			id,
-		).Scan(&productID)
+			product.Image,
+			productID,
+		).Scan(&updatedID, &updatedImage)
 
 		if err != nil {
-			http.Error(w, "Product not found", http.StatusNotFound)
+			if err == pgx.ErrNoRows {
+				http.Error(w, "Product not found", http.StatusNotFound)
+				return
+			}
+
+			http.Error(w, "Failed to update product", http.StatusInternalServerError)
 			return
 		}
 
 		response := map[string]interface{}{
-			"id":          productID,
+			"id":          updatedID,
 			"name":        product.Name,
 			"description": product.Description,
 			"price":       product.Price,
 			"stock":       product.Stock,
 			"category_id": product.CategoryID,
+			"image":       updatedImage,
 		}
 
 		w.Header().Set("Content-Type", "application/json")
@@ -367,7 +447,14 @@ func UpdateProduct(conn *pgxpool.Pool) http.HandlerFunc {
 
 func DeleteProduct(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		id := r.URL.Path[len("/api/products/"):]
+		idText := strings.TrimPrefix(r.URL.Path, "/api/products/")
+
+		id, err := strconv.ParseInt(idText, 10, 64)
+
+		if err != nil || id <= 0 {
+			http.Error(w, "Invalid product ID", http.StatusBadRequest)
+			return
+		}
 
 		result, err := conn.Exec(
 			context.Background(),

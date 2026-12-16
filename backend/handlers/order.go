@@ -473,7 +473,7 @@ func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 
 		var row pgx.Row
 
-		if role == "admin" {
+		if role == "admin" || role == "owner" {
 			row = conn.QueryRow(r.Context(), query, orderID)
 		} else {
 			row = conn.QueryRow(

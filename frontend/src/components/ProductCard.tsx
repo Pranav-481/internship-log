@@ -51,11 +51,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
           type="button"
           onClick={handleWishlistToggle}
           aria-label={inWishlist ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-          className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all duration-150 shadow-xs ${
-            inWishlist
+          className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all duration-150 shadow-xs ${inWishlist
               ? 'bg-red-50 text-red-600 border border-red-200'
               : 'bg-white/90 text-slate-500 hover:text-slate-900 border border-[#E5E7EB]'
-          }`}
+            }`}
           title={inWishlist ? 'In your wishlist' : 'Save to wishlist'}
         >
           <Heart className={`w-3.5 h-3.5 ${inWishlist ? 'fill-current' : ''}`} />
@@ -99,9 +98,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
         {/* Price & Action Row */}
         <div className="mt-3 pt-3 border-t border-[#F3F4F6] flex items-center justify-between">
           <div className="text-base font-semibold text-[#171717] tabular-nums">
-            ${product.price.toFixed(2)}
+            {new Intl.NumberFormat('en-IN', {
+              style: 'currency',
+              currency: 'INR',
+              maximumFractionDigits: 2,
+            }).format(product.price)}
           </div>
-          
+
           <span className="inline-flex items-center text-xs font-medium text-[#525252] group-hover:text-[#171717] transition-colors">
             Details
             <ArrowUpRight className="w-3.5 h-3.5 ml-0.5 opacity-60 group-hover:opacity-100 transition-opacity" />

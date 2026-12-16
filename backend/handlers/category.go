@@ -21,7 +21,15 @@ func GetCategories(conn *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rows, err := conn.Query(
 			context.Background(),
-			"SELECT id, name, description FROM categories ORDER BY id",
+			`SELECT 
+				c.id,
+				c.name,
+				c.description,
+				COUNT(p.id) AS item_count
+			FROM categories c
+			LEFT JOIN products p ON p.category_id = c.id
+			GROUP BY c.id, c.name, c.description
+			ORDER BY c.id`,
 		)
 
 		if err != nil {
@@ -38,8 +46,9 @@ func GetCategories(conn *pgxpool.Pool) http.HandlerFunc {
 			var id int64
 			var name string
 			var description *string
+			var itemCount int64
 
-			err := rows.Scan(&id, &name, &description)
+			err := rows.Scan(&id, &name, &description, &itemCount)
 			if err != nil {
 				http.Error(w, "Failed to read categories", http.StatusInternalServerError)
 				return
@@ -49,7 +58,13 @@ func GetCategories(conn *pgxpool.Pool) http.HandlerFunc {
 				"id":          id,
 				"name":        name,
 				"description": description,
+				"itemCount":   itemCount,
 			})
+		}
+
+		if err := rows.Err(); err != nil {
+			http.Error(w, "Failed to read categories", http.StatusInternalServerError)
+			return
 		}
 
 		w.Header().Set("Content-Type", "application/json")
