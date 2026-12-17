@@ -55,8 +55,13 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
     );
   }
 
-  const shippingFee = totalPrice >= 100 ? 0 : 15;
-  const finalTotal = totalPrice + shippingFee;
+  const subtotal = totalPrice;
+
+  const shippingFee = subtotal >= 500 ? 0 : 50;
+
+  const codFee = paymentMethod === 'cash_on_delivery' ? 10 : 0;
+
+  const finalTotal = subtotal + shippingFee + codFee;
 
   const handlePlaceOrder = async () => {
     let finalAddress: Address | undefined;
@@ -75,7 +80,7 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
           city,
           state,
           postalCode,
-          country: 'United States',
+          country: 'India',
           isDefault: true,
         });
       } catch {
@@ -162,7 +167,7 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                     label="Phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91 98765 43210"
                     required
                   />
                 </div>
@@ -185,14 +190,14 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                     label="State"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
-                    placeholder="CA"
+                    placeholder="Tamil Nadu"
                     required
                   />
                   <Input
                     label="Postal Code"
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
-                    placeholder="94107"
+                    placeholder="PIN code"
                     required
                   />
                 </div>
@@ -202,11 +207,10 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                 {addresses.map((addr) => (
                   <label
                     key={addr.id}
-                    className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
-                      selectedAddressId === addr.id
-                        ? 'border-slate-900 bg-slate-50/50 ring-1 ring-slate-900'
-                        : 'border-[#E5E7EB] hover:border-slate-300'
-                    }`}
+                    className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${selectedAddressId === addr.id
+                      ? 'border-slate-900 bg-slate-50/50 ring-1 ring-slate-900'
+                      : 'border-[#E5E7EB] hover:border-slate-300'
+                      }`}
                   >
                     <input
                       type="radio"
@@ -238,11 +242,10 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div
                 onClick={() => setPaymentMethod('credit_card')}
-                className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                  paymentMethod === 'credit_card'
-                    ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                    : 'border-[#E5E7EB] hover:border-slate-300'
-                }`}
+                className={`p-4 rounded-xl border cursor-pointer transition-all ${paymentMethod === 'credit_card'
+                  ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
+                  : 'border-[#E5E7EB] hover:border-slate-300'
+                  }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <CreditCard className="w-4 h-4 text-slate-700" />
@@ -254,11 +257,10 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
 
               <div
                 onClick={() => setPaymentMethod('cash_on_delivery')}
-                className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                  paymentMethod === 'cash_on_delivery'
-                    ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                    : 'border-[#E5E7EB] hover:border-slate-300'
-                }`}
+                className={`p-4 rounded-xl border cursor-pointer transition-all ${paymentMethod === 'cash_on_delivery'
+                  ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
+                  : 'border-[#E5E7EB] hover:border-slate-300'
+                  }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <Banknote className="w-4 h-4 text-slate-700" />
@@ -270,11 +272,10 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
 
               <div
                 onClick={() => setPaymentMethod('bank_transfer')}
-                className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                  paymentMethod === 'bank_transfer'
-                    ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
-                    : 'border-[#E5E7EB] hover:border-slate-300'
-                }`}
+                className={`p-4 rounded-xl border cursor-pointer transition-all ${paymentMethod === 'bank_transfer'
+                  ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900'
+                  : 'border-[#E5E7EB] hover:border-slate-300'
+                  }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <ShieldCheck className="w-4 h-4 text-slate-700" />
@@ -325,7 +326,7 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                     </div>
                   </div>
                   <span className="font-semibold text-slate-900 tabular-nums">
-                    ${(product.price * quantity).toFixed(2)}
+                    ₹{(product.price * quantity).toFixed(2)}
                   </span>
                 </div>
               ))}
@@ -335,12 +336,18 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
             <div className="space-y-2 pt-4 border-t border-slate-100 text-xs text-slate-600">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="font-semibold text-slate-900 tabular-nums">${totalPrice.toFixed(2)}</span>
+                <span className="font-semibold text-slate-900 tabular-nums">₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Standard Dispatch</span>
                 <span className={shippingFee === 0 ? 'text-emerald-700 font-medium' : 'tabular-nums font-semibold text-slate-900'}>
-                  {shippingFee === 0 ? 'Free (over $100)' : '$15.00'}
+                  {shippingFee === 0 ? 'Free (over ₹500)' : '₹50.00'}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>COD Charge</span>
+                <span className="font-semibold text-slate-900 tabular-nums">
+                  {codFee === 0 ? '₹0.00' : `₹${codFee.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between text-slate-500 text-[11px]">
@@ -349,7 +356,7 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
               </div>
               <div className="flex justify-between pt-3 border-t border-slate-200 text-base font-bold text-slate-900">
                 <span>Total Due</span>
-                <span className="tabular-nums">${finalTotal.toFixed(2)}</span>
+                <span className="tabular-nums">₹{finalTotal.toFixed(2)}</span>
               </div>
             </div>
 
@@ -361,7 +368,7 @@ export const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
               onClick={handlePlaceOrder}
               rightIcon={<ArrowRight className="w-4 h-4" />}
             >
-              Complete Order · ${finalTotal.toFixed(2)}
+              Complete Order · ₹{finalTotal.toFixed(2)}
             </Button>
 
             <p className="text-[11px] text-center text-slate-400">

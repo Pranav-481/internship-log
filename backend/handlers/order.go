@@ -140,13 +140,38 @@ func CreateOrder(conn *pgxpool.Pool) http.HandlerFunc {
 			subtotal += price * float64(item.Quantity)
 		}
 
-		shippingFee := 15.0
+		// Normalize and validate payment method
+		request.PaymentMethod = strings.ToLower(
+			strings.TrimSpace(request.PaymentMethod),
+		)
 
-		if subtotal >= 100 {
+		validPaymentMethods := map[string]bool{
+			"credit_card":      true,
+			"cash_on_delivery": true,
+			"bank_transfer":    true,
+		}
+
+		if !validPaymentMethods[request.PaymentMethod] {
+			http.Error(w, "Invalid payment method", http.StatusBadRequest)
+			return
+		}
+
+		// Calculate shipping fee
+		shippingFee := 50.0
+
+		if subtotal >= 500 {
 			shippingFee = 0
 		}
 
-		totalAmount := subtotal + shippingFee
+		// Calculate COD fee
+		codFee := 0.0
+
+		if request.PaymentMethod == "cash_on_delivery" {
+			codFee = 10
+		}
+
+		// Calculate final amount
+		totalAmount := subtotal + shippingFee + codFee
 
 		shippingAddressJSON, err := json.Marshal(request.ShippingAddress)
 		if err != nil {
@@ -266,6 +291,7 @@ func CreateOrder(conn *pgxpool.Pool) http.HandlerFunc {
 			PaymentMethod:   request.PaymentMethod,
 			Subtotal:        subtotal,
 			ShippingFee:     shippingFee,
+			CODFee:          codFee,
 			TotalAmount:     totalAmount,
 			Status:          "pending",
 			TrackingNumber:  trackingNumber,
@@ -389,15 +415,16 @@ FROM orders`
 			itemRows, err := conn.Query(
 				context.Background(),
 				`SELECT
-					oi.id,
-					oi.product_id,
-					p.name,
-					oi.price,
-					oi.quantity
-				FROM order_items oi
-				JOIN products p ON p.id = oi.product_id
-				WHERE oi.order_id = $1
-				ORDER BY oi.id`,
+    oi.id,
+    oi.product_id,
+    p.name,
+    oi.price,
+    oi.quantity,
+    COALESCE(p.image, '')
+FROM order_items oi
+JOIN products p ON p.id = oi.product_id
+WHERE oi.order_id = $1
+ORDER BY oi.id`,
 				orders[i].ID,
 			)
 
@@ -415,6 +442,7 @@ FROM orders`
 					&item.ProductName,
 					&item.ProductPrice,
 					&item.Quantity,
+					&item.ProductImage,
 				)
 
 				if err != nil {
@@ -466,10 +494,30 @@ func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 		}
 
 		var order models.Order
+		var shippingAddressJSON []byte
 
-		query := `SELECT id, user_id, total_amount, status, created_at
-		          FROM orders
-		          WHERE id = $1`
+		query := `SELECT
+			id,
+			user_id,
+			total_amount,
+			status,
+			created_at,
+			COALESCE(order_number, 'SC-' || id::text),
+			COALESCE(user_name, ''),
+			COALESCE(user_email, ''),
+			COALESCE(shipping_address, '{}'::jsonb),
+			COALESCE(payment_method, ''),
+			COALESCE(subtotal, 0),
+			COALESCE(shipping_fee, 0),
+			CASE
+				WHEN payment_method = 'cash_on_delivery' THEN 10.0
+				ELSE 0.0
+			END,
+			COALESCE(tracking_number, ''),
+			COALESCE(notes, ''),
+			COALESCE(updated_at, created_at)
+		FROM orders
+		WHERE id = $1`
 
 		var row pgx.Row
 
@@ -490,6 +538,17 @@ func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 			&order.TotalAmount,
 			&order.Status,
 			&order.CreatedAt,
+			&order.OrderNumber,
+			&order.UserName,
+			&order.UserEmail,
+			&shippingAddressJSON,
+			&order.PaymentMethod,
+			&order.Subtotal,
+			&order.ShippingFee,
+			&order.CODFee,
+			&order.TrackingNumber,
+			&order.Notes,
+			&order.UpdatedAt,
 		)
 
 		if err != nil {
@@ -497,16 +556,27 @@ func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 			return
 		}
 
-		order.OrderNumber = "SC-" + strconv.FormatInt(order.ID, 10)
-		order.UpdatedAt = order.CreatedAt
+		if len(shippingAddressJSON) > 0 {
+			err = json.Unmarshal(shippingAddressJSON, &order.ShippingAddress)
+			if err != nil {
+				http.Error(w, "Failed to read shipping address", http.StatusInternalServerError)
+				return
+			}
+		}
 
 		rows, err := conn.Query(
 			r.Context(),
-			`SELECT oi.id, oi.product_id, p.name, oi.price, oi.quantity
-			 FROM order_items oi
-			 JOIN products p ON p.id = oi.product_id
-			 WHERE oi.order_id = $1
-			 ORDER BY oi.id`,
+			`SELECT
+				oi.id,
+				oi.product_id,
+				p.name,
+				oi.price,
+				oi.quantity,
+				COALESCE(p.image, '')
+			FROM order_items oi
+			JOIN products p ON p.id = oi.product_id
+			WHERE oi.order_id = $1
+			ORDER BY oi.id`,
 			orderID,
 		)
 
@@ -528,6 +598,7 @@ func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 				&item.ProductName,
 				&item.ProductPrice,
 				&item.Quantity,
+				&item.ProductImage,
 			)
 
 			if err != nil {
@@ -536,6 +607,7 @@ func GetOrderByID(conn *pgxpool.Pool) http.HandlerFunc {
 			}
 
 			item.TotalPrice = item.ProductPrice * float64(item.Quantity)
+
 			order.Items = append(order.Items, item)
 		}
 
@@ -581,6 +653,7 @@ func UpdateOrderStatus(conn *pgxpool.Pool) http.HandlerFunc {
 			"processing": true,
 			"shipped":    true,
 			"delivered":  true,
+			"cancelled":  true,
 		}
 
 		if !validStatuses[request.Status] {

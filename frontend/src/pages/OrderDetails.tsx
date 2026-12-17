@@ -43,9 +43,16 @@ export const OrderDetails: React.FC<OrderDetailsProps> = ({ orderId, onBack, onN
 
   const handleAdminStatusChange = async (newStatus: OrderStatus) => {
     if (!order) return;
+
     try {
       const updated = await api.updateOrderStatus(order.id, newStatus);
-      setOrder(updated);
+
+      setOrder((prev) => ({
+        ...prev!,
+        ...updated,
+        items: updated.items ?? prev!.items ?? [],
+      }));
+
       showToast(`Order status updated to "${newStatus}"`);
     } catch {
       showToast('Failed to update status', 'error');
@@ -85,6 +92,8 @@ export const OrderDetails: React.FC<OrderDetailsProps> = ({ orderId, onBack, onN
   };
 
   const currentStepIdx = getStepIndex(order.status);
+  const formatPrice = (amount: number) =>
+    `₹${(amount || 0).toFixed(2)}`;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -147,13 +156,12 @@ export const OrderDetails: React.FC<OrderDetailsProps> = ({ orderId, onBack, onN
               return (
                 <div key={step.key} className="flex flex-col items-center text-center">
                   <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                      isCurrent
-                        ? 'bg-slate-900 text-white ring-4 ring-slate-100'
-                        : isPassed
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${isCurrent
+                      ? 'bg-slate-900 text-white ring-4 ring-slate-100'
+                      : isPassed
                         ? 'bg-emerald-600 text-white'
                         : 'bg-slate-100 text-slate-400'
-                    }`}
+                      }`}
                   >
                     {isPassed && !isCurrent ? <Check className="w-4 h-4" /> : idx + 1}
                   </div>
@@ -179,11 +187,10 @@ export const OrderDetails: React.FC<OrderDetailsProps> = ({ orderId, onBack, onN
                 <button
                   key={st}
                   onClick={() => handleAdminStatusChange(st)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-semibold capitalize cursor-pointer transition-colors ${
-                    order.status === st
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                  }`}
+                  className={`px-2.5 py-1 rounded text-[11px] font-semibold capitalize cursor-pointer transition-colors ${order.status === st
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                    }`}
                 >
                   {st}
                 </button>
@@ -198,29 +205,35 @@ export const OrderDetails: React.FC<OrderDetailsProps> = ({ orderId, onBack, onN
         {/* Items List (col-span-2) */}
         <div className="md:col-span-2 bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
           <h3 className="text-sm font-bold text-slate-900 pb-3 border-b border-slate-100">
-            Ordered Items ({order.items.length})
+            Ordered Items ({order.items?.length ?? 0})
           </h3>
 
           <div className="divide-y divide-slate-100">
             {order.items.map((item) => (
               <div key={item.id} className="py-3 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <img
-                    src={item.productImage}
-                    alt={item.productName}
-                    referrerPolicy="no-referrer"
-                    className="w-14 h-14 object-cover rounded-lg bg-slate-50 border border-slate-200 shrink-0"
-                  />
+                  {item.productImage ? (
+                    <img
+                      src={item.productImage}
+                      alt={item.productName}
+                      referrerPolicy="no-referrer"
+                      className="w-14 h-14 object-cover rounded-lg bg-slate-50 border border-slate-200 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-14 h-14 rounded-lg bg-slate-100 border border-slate-200 shrink-0 flex items-center justify-center text-[10px] text-slate-400">
+                      No Image
+                    </div>
+                  )}
                   <div>
                     <h4 className="text-xs font-bold text-slate-900">{item.productName}</h4>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Quantity: {item.quantity} · ${(item.productPrice).toFixed(2)} each
+                      Quantity: {item.quantity} · ₹{item.productPrice.toFixed(2)} each
                     </p>
                   </div>
                 </div>
 
                 <span className="text-sm font-semibold text-slate-900 tabular-nums">
-                  ${(item.totalPrice).toFixed(2)}
+                  ₹{item.totalPrice.toFixed(2)}
                 </span>
               </div>
             ))}
@@ -229,15 +242,33 @@ export const OrderDetails: React.FC<OrderDetailsProps> = ({ orderId, onBack, onN
           <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span className="font-semibold text-slate-900 tabular-nums">${order.subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-slate-900">
+                ₹{order.subtotal.toFixed(2)}
+              </span>
             </div>
+
             <div className="flex justify-between">
               <span>Shipping</span>
-              <span className="font-semibold text-slate-900 tabular-nums">${order.shippingFee.toFixed(2)}</span>
+              <span className="font-semibold text-slate-900">
+                ₹{order.shippingFee.toFixed(2)}
+              </span>
             </div>
+
+            <div className="flex justify-between">
+              <span>COD Charge</span>
+              <span className="font-semibold text-slate-900">
+                ₹{order.paymentMethod === 'cash_on_delivery' ? '10.00' : '0.00'}
+              </span>
+            </div>
+
+            <div className="flex justify-between">
+              <span>Tax</span>
+              <span className="font-semibold text-slate-900">₹0.00</span>
+            </div>
+
             <div className="flex justify-between pt-2 border-t border-slate-200 text-sm font-bold text-slate-900">
               <span>Total Paid</span>
-              <span className="tabular-nums">${order.totalAmount.toFixed(2)}</span>
+              <span>₹{order.totalAmount.toFixed(2)}</span>
             </div>
           </div>
         </div>

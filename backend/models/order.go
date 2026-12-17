@@ -13,6 +13,7 @@ type Order struct {
 	PaymentMethod   string          `json:"paymentMethod"`
 	Subtotal        float64         `json:"subtotal"`
 	ShippingFee     float64         `json:"shippingFee"`
+	CODFee          float64         `json:"codFee"`
 	TotalAmount     float64         `json:"totalAmount"`
 	Status          string          `json:"status"`
 	TrackingNumber  string          `json:"trackingNumber,omitempty"`

@@ -92,11 +92,10 @@ export const Orders: React.FC<OrdersProps> = ({ onNavigate }) => {
             <button
               key={st}
               onClick={() => setFilterStatus(st)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg capitalize transition-all whitespace-nowrap cursor-pointer ${
-                filterStatus === st
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg capitalize transition-all whitespace-nowrap cursor-pointer ${filterStatus === st
                   ? 'bg-[#171717] text-white shadow-xs'
                   : 'bg-white border border-[#E5E7EB] text-[#525252] hover:text-[#171717]'
-              }`}
+                }`}
             >
               {st}
             </button>
@@ -146,7 +145,7 @@ export const Orders: React.FC<OrdersProps> = ({ onNavigate }) => {
                 <div className="flex items-center gap-4 self-start sm:self-auto">
                   {getStatusBadge(order.status)}
                   <span className="text-base font-bold text-slate-900 tabular-nums">
-                    ${order.totalAmount.toFixed(2)}
+                    ₹{order.totalAmount.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -163,7 +162,7 @@ export const Orders: React.FC<OrdersProps> = ({ onNavigate }) => {
                     />
                     <div className="text-xs min-w-0">
                       <p className="font-semibold text-slate-900 truncate">{item.productName}</p>
-                      <p className="text-slate-500">Qty: {item.quantity} · ${(item.productPrice).toFixed(2)}</p>
+                      <p className="text-slate-500">Qty: {item.quantity} ·₹{item.productPrice.toFixed(2)}</p>
                     </div>
                   </div>
                 ))}

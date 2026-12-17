@@ -366,7 +366,7 @@ export const Admin: React.FC = () => {
                       </td>
 
                       <td className="py-3 px-4 font-bold text-slate-900 tabular-nums">
-                        ${prod.price.toFixed(2)}
+                        ₹{prod.price.toFixed(2)}
                       </td>
 
                       <td className="py-3 px-4">
@@ -644,7 +644,7 @@ export const Admin: React.FC = () => {
                 </div>
 
                 <Input
-                  label="Price (USD)"
+                  label="Price (INR)"
                   type="number"
                   step="0.01"
                   value={formPrice}

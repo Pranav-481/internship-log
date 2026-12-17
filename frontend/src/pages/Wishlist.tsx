@@ -97,7 +97,7 @@ export const Wishlist: React.FC<WishlistProps> = ({ onNavigate, onViewDetails })
                   </h3>
 
                   <p className="text-base font-semibold text-[#171717] tabular-nums mt-2">
-                    ${product.price.toFixed(2)}
+                    ₹{product.price.toFixed(2)}
                   </p>
                 </div>
 

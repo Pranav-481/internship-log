@@ -1,119 +1,158 @@
-# Internship Progress - December 16, 2026
+# Internship Progress - December 17, 2026
 
 ## What I Worked On Today
 
 Today, I continued developing my **SmartCart E-Commerce Web Application** using React.js, Go (Golang), and PostgreSQL.
 
-I mainly focused on improving the Product Details page by adding important customer benefits and updating the currency display throughout the product-related sections.
+I mainly focused on improving order management functionality, testing backend APIs, fixing frontend issues, and ensuring proper synchronization between the frontend and backend.
 
-I added information about 7 Days Replacement, Secure Shipping, and Free Delivery to improve the shopping experience and provide customers with important product-related information.
+I implemented and tested the Get Order By ID API using Postman and verified order retrieval with JWT authentication.
 
-I also updated the currency format from US Dollars ($) to Indian Rupees (₹) in both the Product Details page and Product Cards while maintaining the existing UI design.
+I also fixed product image loading in the Orders page, improved order status update functionality, and successfully tested all order statuses.
+
+Additionally, I discussed and planned separate Profile Management functionality for Admin and Customer users.
 
 ## What I Learned
 
 Today I learned:
 
-- How to improve the user experience of an e-commerce application.
-- How to display product-related benefits clearly.
-- Importance of providing replacement and delivery information.
-- How to update currency formatting in React components.
-- How to display Indian Rupees (₹) instead of US Dollars ($).
-- How to maintain consistent currency formatting across multiple components.
-- How to improve product information presentation.
-- Importance of maintaining an existing UI design while adding new features.
-- How small UI improvements can make an e-commerce application more user-friendly.
+- How to test REST APIs using Postman.
+- How to retrieve individual orders using an Order ID.
+- How JWT authentication works with protected order APIs.
+- How to retrieve product images from PostgreSQL.
+- How to handle product image loading in React.
+- How to manage order statuses in an e-commerce application.
+- How to validate order status updates in the Go backend.
+- How to manage frontend state after API responses.
+- How to debug white-screen issues in React applications.
+- How to synchronize order status information between frontend and backend.
+- How customers can track their orders.
+- How to plan separate profile management functionality for different user roles.
 
 ## What I Implemented
 
 Today, I successfully completed the following tasks:
 
-- Updated the Product Details page.
-- Added a product benefits section.
-- Added 7 Days Replacement information.
-- Added Secure Shipping information.
-- Added Free Delivery information.
-- Changed the Product Details page currency from USD ($) to Indian Rupees (₹).
-- Updated the Product Card currency display to Indian Rupees (₹).
-- Maintained the existing UI design without unnecessary redesigns.
-- Discussed upcoming development tasks and improvements for SmartCart.
+- Implemented and tested the Get Order By ID API using Postman.
+- Verified order details retrieval with JWT authentication.
+- Fixed product image loading in the Orders page.
+- Updated the Get Orders API to fetch product images from PostgreSQL.
+- Fixed Cancelled order status validation in the backend.
+- Fixed the white-screen issue during order status updates.
+- Improved frontend order state handling after status updates.
+- Successfully tested all order status updates:
+  - Pending
+  - Processing
+  - Shipped
+  - Delivered
+  - Cancelled
+- Verified that customers can see updated order statuses in their order tracking page.
+- Discussed Admin and Customer Profile Management.
+- Planned separate profile functionality for Admin and Customer users, including name and password updates.
 
 ## How I Implemented It
 
-I used React.js and TypeScript to update the existing Product Details page and Product Card components.
+First, I worked on the Get Order By ID API and tested it using Postman to verify that individual order details could be retrieved successfully.
 
-First, I added a benefits section to the Product Details page to display important customer information, including replacement availability, secure shipping, and free delivery.
+I also verified that the API required valid JWT authentication to access protected order information.
 
-Next, I updated the currency display in the Product Details page and Product Card components from USD ($) to Indian Rupees (₹).
+Next, I fixed product image loading in the Orders page by updating the Get Orders API to retrieve product image information from PostgreSQL.
 
-I ensured that the existing UI structure, styling, and layout remained unchanged while introducing these improvements.
+I then worked on resolving order status validation issues in the Go backend, particularly for Cancelled orders.
 
-I also reviewed the upcoming development requirements to identify the next features and improvements for the SmartCart application.
+During order status updates, I encountered a white-screen issue. I investigated the frontend order state handling and fixed the issue to ensure that the application continued working properly after status changes.
 
-### Product Details Page Improvements
+Finally, I tested all five order statuses and verified that customers could see the updated status information in their order tracking page.
+
+I also discussed the upcoming Admin and Customer Profile Management functionality and planned separate profile update options for both roles.
+
+### Order Management Workflow
 
 ```text
-          Product Details
+          Admin Dashboard
                  |
-       +---------+---------+
-       |         |         |
-       v         v         v
-   7 Days     Secure     Free
- Replacement  Shipping  Delivery
-       |
-       v
-  Improved Shopping
-     Experience
+                 v
+          Update Order Status
+                 |
+                 v
+             Go Backend
+                 |
+                 v
+          Status Validation
+                 |
+                 v
+        PostgreSQL Database
+                 |
+                 v
+          Updated Order Data
+                 |
+                 v
+          React Frontend
+                 |
+                 v
+         Customer Order Tracking
 ```
 
-### Currency Update
+### Order Status Management
 
 ```text
-Before:
-USD ($) - $999
+Pending
+   |
+   v
+Processing
+   |
+   v
+Shipped
+   |
+   v
+Delivered
 
-After:
-INR (₹) - ₹999
+Cancelled - Supported status
 ```
 
 ## Any Problems or Errors I Faced
 
-- Maintaining consistent currency formatting across different product components.
-- Ensuring that the currency symbol was updated in both the Product Details page and Product Cards.
-- Adding new product benefits without disturbing the existing UI layout.
-- Ensuring that the new information matched the existing design and styling.
+- Product images were not loading correctly in the Orders page.
+- The Get Orders API needed to retrieve product image information from PostgreSQL.
+- Cancelled order status validation was not working correctly in the backend.
+- A white-screen issue occurred during order status updates.
+- Frontend order state was not being handled correctly after certain status updates.
+- Needed to ensure that updated order statuses were reflected correctly in customer order tracking.
 
 ## How I Solved Them
 
-I updated the currency display in the relevant React components and verified that Indian Rupees (₹) appeared consistently.
+I updated the Get Orders API to retrieve product image information from PostgreSQL and fixed the image loading issue in the Orders page.
 
-I added the product benefits section within the existing Product Details page structure rather than redesigning the entire page.
+I corrected the backend validation for the Cancelled order status to ensure that it was handled properly.
 
-I preserved the existing colors, layouts, spacing, and styling to maintain consistency throughout the application.
+I investigated the white-screen issue and improved frontend order state handling after API responses.
 
-I also reviewed the updated product sections to ensure that the new information was displayed properly.
+I tested all five order statuses to verify that the backend and frontend were working correctly.
+
+Finally, I checked the customer order tracking page to confirm that updated order statuses were displayed correctly.
 
 ## What I Plan to Work On Next
 
-Next, I plan to continue improving the SmartCart E-Commerce application and work on the upcoming development requirements.
+Next, I plan to start implementing the Admin and Customer Profile Management functionality.
 
 My upcoming tasks include:
 
-- Further improving the Product Details page.
-- Improving product search and filtering.
-- Enhancing product listing functionality.
-- Improving the shopping cart experience.
-- Testing product-related functionalities.
-- Maintaining consistent currency formatting.
-- Improving the overall customer shopping experience.
-- Testing frontend and backend integration.
-- Reviewing and fixing any existing UI issues.
-- Implementing the next planned SmartCart features.
+- Creating separate Admin Profile functionality.
+- Creating separate Customer Profile functionality.
+- Implementing profile name updates.
+- Implementing password update functionality.
+- Connecting profile update APIs with the Go backend.
+- Updating profile information in PostgreSQL.
+- Implementing proper authentication and authorization.
+- Testing profile update functionality.
+- Improving profile management UI.
+- Continuing to test existing order management features.
+- Improving overall application security and reliability.
 
-My goal is to make SmartCart a user-friendly and fully functional e-commerce application with a consistent design and a smooth shopping experience for Indian customers.
+My goal is to develop complete profile management functionality for Admin and Customer users while continuing to improve the existing order management system.
 
 ---
 
 **Project:** SmartCart - E-Commerce Web Application
 
-**Technology Stack:** React.js, TypeScript, Go (Golang), PostgreSQL, REST APIs.
+**Technology Stack:** React.js, TypeScript, Go (Golang), PostgreSQL, pgxpool, REST APIs, JWT Authentication, Postman.

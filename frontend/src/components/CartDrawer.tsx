@@ -130,13 +130,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigate }) => {
                 <div className="flex justify-between">
                   <span>Shipping</span>
                   <span className="font-medium text-emerald-700">
-                    {totalPrice >= 100 ? 'Free Shipping' : '$15.00'}
+                    {totalPrice >= 500 ? 'Free Delivery' : '₹50.00'}
                   </span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-slate-200 text-sm font-semibold text-slate-900">
                   <span>Estimated Total</span>
                   <span className="tabular-nums">
-                    ${(totalPrice + (totalPrice >= 100 ? 0 : 15)).toFixed(2)}
+                    ₹{(totalPrice + (totalPrice >= 500 ? 0 : 50)).toFixed(2)}
                   </span>
                 </div>
               </div>
